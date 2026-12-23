@@ -536,12 +536,57 @@
       color: var(--ink);
     }
 
+    /* Inline Rewrite Feedback */
+    .rewrite-feedback {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .rewrite-feedback.show {
+      display: inline-flex;
+    }
+    .rewrite-feedback.ok {
+      color: var(--accent);
+      cursor: pointer;
+    }
+    .rewrite-feedback.warn {
+      color: var(--alert-ink);
+    }
+
     /* Results Area */
     .results-stack {
       display: flex;
       flex-direction: column;
       gap: 16px;
       margin-top: 18px;
+      padding: 14px;
+      border-radius: var(--radius-lg);
+      border: 1.5px solid transparent;
+      scroll-margin-top: 84px;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+    }
+    .results-stack.just-updated {
+      animation: resultPulse 1.6s ease;
+    }
+    @keyframes resultPulse {
+      0% {
+        border-color: var(--accent);
+        background-color: var(--accent-soft);
+        box-shadow: 0 0 0 4px rgba(76, 107, 90, 0.22);
+      }
+      55% {
+        border-color: var(--accent);
+        background-color: color-mix(in srgb, var(--accent-soft) 50%, transparent);
+        box-shadow: 0 0 0 2px rgba(76, 107, 90, 0.10);
+      }
+      100% {
+        border-color: transparent;
+        background-color: transparent;
+        box-shadow: none;
+      }
     }
 
     .result-meta {
@@ -1344,6 +1389,7 @@
             class="raw-textarea"
             placeholder="例如：你每次都这么拖拉，说了多少遍了！"
           ></textarea>
+          <div id="rewrite-feedback" class="rewrite-feedback" role="status" aria-live="polite"></div>
           <div class="input-footer">
             <div class="example-chips" id="example-chips"></div>
             <div style="display:flex; gap:8px; align-items:center;">
@@ -1673,6 +1719,9 @@
           toastFavDel: '已移出口袋速查卡',
           toastLoaded: '已填入 6 句精选急救话术',
           toastCleared: '已清空收藏',
+          toastRewritten: '已生成低防御改写 ↓',
+          feedbackRewritten: '已生成改写 ↓（点此定位到结果）',
+          feedbackEmpty: '请先输入一句你想改写的原话，或点击下方示例。',
           remove: '移除'
         },
         en: {
@@ -1756,6 +1805,9 @@
           toastFavDel: 'Removed from pocket card',
           toastLoaded: 'Loaded 6 essential scripts',
           toastCleared: 'Cleared saved cards',
+          toastRewritten: 'Low-defense rewrites updated below ↓',
+          feedbackRewritten: 'Rewrites ready ↓ (tap to jump to results)',
+          feedbackEmpty: 'Please type a blunt sentence first, or tap an example below.',
           remove: 'Remove'
         }
       };
@@ -2723,6 +2775,9 @@
             state.customRaw = val;
             state.useCustom = true;
             renderAllRewriter();
+            setFeedback('ok', t.feedbackRewritten);
+            showToast(t.toastRewritten);
+            flashResultsAndScroll();
           });
         });
       }
@@ -3084,8 +3139,33 @@
 
       const rawInput = document.getElementById('raw-input');
       const clearBtn = document.getElementById('btn-clear-input');
+      const feedbackEl = document.getElementById('rewrite-feedback');
+      const resultsArea = document.getElementById('results-area');
+
+      function flashResultsAndScroll() {
+        resultsArea.classList.remove('just-updated');
+        void resultsArea.offsetWidth;
+        resultsArea.classList.add('just-updated');
+        resultsArea.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function setFeedback(kind, msg) {
+        feedbackEl.className = 'rewrite-feedback' + (msg ? ` show ${kind}` : '');
+        feedbackEl.textContent = msg || '';
+      }
+
+      feedbackEl.addEventListener('click', () => {
+        if (feedbackEl.classList.contains('ok')) {
+          flashResultsAndScroll();
+        }
+      });
+
       rawInput.addEventListener('input', () => {
-        clearBtn.style.display = rawInput.value.trim().length > 0 ? 'inline-flex' : 'none';
+        const hasText = rawInput.value.trim().length > 0;
+        clearBtn.style.display = hasText ? 'inline-flex' : 'none';
+        if (hasText && feedbackEl.classList.contains('warn')) {
+          setFeedback('', '');
+        }
       });
 
       clearBtn.addEventListener('click', () => {
@@ -3093,21 +3173,26 @@
         state.customRaw = '';
         state.useCustom = false;
         clearBtn.style.display = 'none';
+        setFeedback('', '');
         renderResults();
       });
 
       document.getElementById('btn-rewrite').addEventListener('click', () => {
         const val = rawInput.value.trim();
+        const t = UI_TEXT[state.lang];
         if (!val) {
           state.useCustom = false;
           renderResults();
+          setFeedback('warn', t.feedbackEmpty);
           rawInput.focus();
           return;
         }
         state.customRaw = val;
         state.useCustom = true;
         renderResults();
-        document.getElementById('results-area').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        setFeedback('ok', t.feedbackRewritten);
+        showToast(t.toastRewritten);
+        flashResultsAndScroll();
       });
 
       rawInput.addEventListener('keydown', (e) => {
