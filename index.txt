@@ -1,0 +1,3175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>好好说 · 沟通话术急救站 | Speak Well — Communication First-Aid</title>
+  <style>
+    :root {
+      --bg: #f6f7f3;
+      --bg-elevated: #ffffff;
+      --bg-soft: #ecf0ea;
+      --bg-muted: #e3e8e0;
+      --ink: #222d28;
+      --ink-secondary: #56645d;
+      --ink-tertiary: #78867f;
+      --border: #d9e0d7;
+      --border-strong: #c2ccc0;
+      --accent: #4c6b5a;
+      --accent-hover: #3d5849;
+      --accent-soft: #e6ede8;
+      --accent-ink: #ffffff;
+      --alert-bg: #fbf1ed;
+      --alert-border: #ead2c8;
+      --alert-ink: #a24e35;
+      --anchor-bg: #eef4f1;
+      --anchor-border: #d1e0d8;
+      --shadow-sm: 0 1px 2px rgba(34, 45, 40, 0.04), 0 4px 14px rgba(34, 45, 40, 0.03);
+      --shadow-md: 0 8px 28px rgba(34, 45, 40, 0.07);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 9px;
+      --focus-ring: 0 0 0 3px rgba(76, 107, 90, 0.22);
+    }
+
+    [data-theme="dark"] {
+      --bg: #131816;
+      --bg-elevated: #1b221f;
+      --bg-soft: #222b27;
+      --bg-muted: #29332e;
+      --ink: #e8eee9;
+      --ink-secondary: #a1b0a8;
+      --ink-tertiary: #7d8d84;
+      --border: #2c3732;
+      --border-strong: #3b4942;
+      --accent: #7da38e;
+      --accent-hover: #91b5a1;
+      --accent-soft: rgba(125, 163, 142, 0.14);
+      --accent-ink: #121715;
+      --alert-bg: #2a1e1a;
+      --alert-border: #4a3129;
+      --alert-ink: #e59a82;
+      --anchor-bg: #1a2621;
+      --anchor-border: #2c3f36;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25), 0 6px 18px rgba(0, 0, 0, 0.2);
+      --shadow-md: 0 12px 36px rgba(0, 0, 0, 0.35);
+      --focus-ring: 0 0 0 3px rgba(125, 163, 142, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(76, 107, 90, 0.25);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn, .pill-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .icon-btn {
+      width: 36px;
+      padding: 0;
+    }
+
+    .icon-btn:hover, .pill-toggle:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-soft);
+    }
+
+    .fav-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* Main Container */
+    .container {
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 20px 18px 48px;
+      flex: 1;
+    }
+
+    /* Hero Intro */
+    .hero-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .hero-copy h1 {
+      font-size: clamp(22px, 3.2vw, 30px);
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .hero-copy p {
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+      margin-top: 4px;
+      max-width: 600px;
+    }
+
+    .pack-teaser-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px dashed var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .pack-teaser-btn:hover {
+      background: var(--accent-soft);
+      border-style: solid;
+      border-color: var(--accent);
+    }
+
+    /* Main Mode Navigation */
+    .mode-nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 5px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 22px;
+    }
+
+    .mode-tab {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 10px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+      min-height: 44px;
+    }
+
+    .mode-tab:hover {
+      color: var(--ink);
+    }
+
+    .mode-tab.active {
+      background: var(--bg-elevated);
+      color: var(--accent);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mode-panel {
+      display: none;
+      animation: fadeUp 0.22s ease;
+    }
+
+    .mode-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Surface Cards */
+    .card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 20px;
+    }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-tertiary);
+      margin-bottom: 10px;
+    }
+
+    /* Track Selector */
+    .track-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .track-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--ink-secondary);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      min-height: 40px;
+    }
+
+    .track-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+
+    .track-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    /* Scenario Chips Grid */
+    .scenario-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .scenario-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 550;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      min-height: 40px;
+    }
+
+    .scenario-chip:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .scenario-chip.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 650;
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+
+    /* Raw Input Box */
+    .input-box-wrap {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .input-box-wrap:focus-within {
+      border-color: var(--accent);
+      box-shadow: var(--focus-ring);
+      background: var(--bg-elevated);
+    }
+
+    .raw-textarea {
+      width: 100%;
+      min-height: 76px;
+      border: none;
+      background: transparent;
+      resize: vertical;
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    .raw-textarea::placeholder {
+      color: var(--ink-tertiary);
+    }
+
+    .input-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .example-chips {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    .mini-chip {
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      font-size: 12px;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mini-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: none;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 14px;
+      font-weight: 650;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.1s ease;
+      min-height: 42px;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      min-height: 36px;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-soft);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-soft);
+      color: var(--ink);
+    }
+
+    /* Results Area */
+    .results-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .result-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .framework-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    .source-tag {
+      font-size: 12px;
+      color: var(--ink-tertiary);
+    }
+
+    /* Trigger Alert Box */
+    .alert-card {
+      background: var(--alert-bg);
+      border: 1px solid var(--alert-border);
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+    }
+
+    .alert-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--alert-ink);
+      margin-bottom: 6px;
+    }
+
+    .alert-body {
+      font-size: 13.5px;
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    .trigger-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 9px;
+    }
+
+    .trigger-tag {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--alert-ink) 12%, transparent);
+      color: var(--alert-ink);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* 3 Rewrite Cards Grid */
+    .rewrite-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .rewrite-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+
+    .rewrite-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .rewrite-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .rewrite-step-num {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .rewrite-text {
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .rewrite-note {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .rewrite-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .copy-btn {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .copy-btn.copied {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .fav-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--ink-tertiary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      flex-shrink: 0;
+    }
+
+    .fav-btn:hover {
+      border-color: #c98a5b;
+      color: #c98a5b;
+    }
+
+    .fav-btn.active {
+      background: #fdf4eb;
+      border-color: #dfb289;
+      color: #c57a3b;
+    }
+
+    [data-theme="dark"] .fav-btn.active {
+      background: rgba(217, 154, 96, 0.15);
+      border-color: #a87549;
+      color: #e6ab76;
+    }
+
+    /* 2-Minute Action Anchor + Calm Breathing Timer */
+    .anchor-card {
+      background: var(--anchor-bg);
+      border: 1px solid var(--anchor-border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .anchor-content {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .anchor-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 5px;
+    }
+
+    .anchor-text {
+      font-size: 14px;
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    .anchor-cue {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      margin-top: 6px;
+    }
+
+    .timer-widget {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+
+    .breath-ring {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      border: 2px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      transition: transform 4s ease-in-out, background-color 0.6s ease;
+      flex-shrink: 0;
+    }
+
+    .breath-ring.inhale {
+      transform: scale(1.14);
+      background: color-mix(in srgb, var(--accent) 22%, transparent);
+    }
+
+    .breath-ring.exhale {
+      transform: scale(0.92);
+    }
+
+    .timer-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .timer-phase {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .timer-sub {
+      font-size: 11px;
+      color: var(--ink-tertiary);
+    }
+
+    /* AI Prompt Generator Tab */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .field-label {
+      font-size: 12.5px;
+      font-weight: 650;
+      color: var(--ink-secondary);
+    }
+
+    .select-input, .text-input {
+      width: 100%;
+      height: 42px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .text-area-lg {
+      width: 100%;
+      min-height: 92px;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      font-size: 14px;
+      line-height: 1.55;
+      resize: vertical;
+      color: var(--ink);
+    }
+
+    .prompt-output-box {
+      margin-top: 16px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .prompt-pre {
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.8px;
+      line-height: 1.65;
+      color: var(--ink);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin: 10px 0 12px;
+      max-height: 320px;
+      overflow-y: auto;
+    }
+
+    /* Pocket Sheet / Favorites View */
+    .pocket-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .sheet-paper {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--accent);
+      margin-bottom: 18px;
+    }
+
+    .sheet-title {
+      font-size: 20px;
+      font-weight: 750;
+      letter-spacing: -0.01em;
+    }
+
+    .sheet-sub {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      margin-top: 2px;
+    }
+
+    .sheet-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .sheet-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 14px;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      break-inside: avoid;
+    }
+
+    .sheet-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .sheet-item-quote {
+      font-size: 13.8px;
+      line-height: 1.55;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .sheet-item-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--ink-tertiary);
+    }
+
+    .sheet-micro-footer {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--ink-secondary);
+    }
+
+    .empty-state p {
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+
+    /* Footer */
+    .app-footer {
+      border-top: 1px solid var(--border);
+      padding: 20px 18px 28px;
+      background: var(--bg-soft);
+      font-size: 12px;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+
+    .footer-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .footer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      color: var(--ink-tertiary);
+      font-size: 11.5px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(19, 24, 22, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.16s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 500px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow-md);
+      padding: 24px;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pack-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 14px 0 18px;
+    }
+
+    .pack-mini-card {
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+    }
+
+    .pack-mini-card strong {
+      display: block;
+      color: var(--accent);
+      margin-bottom: 3px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--ink);
+      color: var(--bg-elevated);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 120;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .rewrite-grid {
+        grid-template-columns: 1fr;
+      }
+      .sheet-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .header-inner {
+        padding: 10px 14px;
+      }
+      .brand-sub {
+        display: none;
+      }
+      .container {
+        padding: 14px 12px 36px;
+      }
+      .card, .sheet-paper {
+        padding: 16px;
+      }
+      .mode-tab {
+        font-size: 12.5px;
+        padding: 9px 6px;
+        gap: 4px;
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .pack-preview-grid {
+        grid-template-columns: 1fr;
+      }
+      .timer-widget {
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
+
+    /* Print Styles — A4 / Letter 1-Page Pocket Cheat Sheet */
+    @media print {
+      @page {
+        size: auto;
+        margin: 12mm;
+      }
+      body {
+        background: #ffffff !important;
+        color: #111815 !important;
+      }
+      .app-header,
+      .hero-strip,
+      .mode-nav,
+      .pocket-toolbar,
+      .no-print,
+      .app-footer,
+      .modal-backdrop,
+      .toast {
+        display: none !important;
+      }
+      .container {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      #panel-rewriter,
+      #panel-prompt {
+        display: none !important;
+      }
+      #panel-pocket {
+        display: block !important;
+      }
+      .sheet-paper {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+      .sheet-list {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 10px !important;
+      }
+      .sheet-item {
+        background: #ffffff !important;
+        border: 1px solid #cbd3cb !important;
+        padding: 10px 12px !important;
+      }
+      .sheet-item-quote {
+        font-size: 11.5pt !important;
+        color: #111815 !important;
+      }
+      .sheet-header {
+        border-bottom-color: #4c6b5a !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            <path d="M9 10c1.5-2 4.5-2 6 0"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title" id="ui-brand-title">好好说 · 沟通话术急救站</span>
+          <span class="brand-sub" id="ui-brand-sub">情绪升温 10 秒内，把脱口而出的狠话换成能被听见的话</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="pill-toggle" id="btn-jump-pocket" type="button" title="Pocket Cheat Sheet">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span id="ui-nav-fav-short">速查卡</span>
+          <span class="fav-badge" id="fav-count-badge">0</span>
+        </button>
+
+        <button class="pill-toggle" id="btn-lang-toggle" type="button" aria-label="Switch language">
+          <span id="ui-lang-label">EN</span>
+        </button>
+
+        <button class="icon-btn" id="btn-theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle Theme">
+          <svg id="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg id="icon-sun" style="display:none;" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Strip -->
+    <div class="hero-strip">
+      <div class="hero-copy">
+        <h1 id="ui-hero-h1">先降温，再好好说</h1>
+        <p id="ui-hero-p">选一个常见卡点，或直接贴上你此刻最想脱口而出的原话，立刻获得低防御改写与 2 分钟身体重置。</p>
+      </div>
+      <button class="pack-teaser-btn" id="btn-open-pack-modal" type="button">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+          <line x1="7" y1="9" x2="17" y2="9"></line>
+          <line x1="7" y1="13" x2="13" y2="13"></line>
+        </svg>
+        <span id="ui-pack-cta">进阶可打印卡片包</span>
+      </button>
+    </div>
+
+    <!-- Main Segmented Navigation -->
+    <nav class="mode-nav" role="tablist">
+      <button class="mode-tab active" data-mode="rewriter" role="tab" aria-selected="true" type="button">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 20h9"></path>
+          <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+        </svg>
+        <span id="ui-tab-rewriter">急救改写</span>
+      </button>
+      <button class="mode-tab" data-mode="prompt" role="tab" aria-selected="false" type="button">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+        </svg>
+        <span id="ui-tab-prompt">AI 改写指令</span>
+      </button>
+      <button class="mode-tab" data-mode="pocket" role="tab" aria-selected="false" type="button">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 6 2 18 2 18 9"></polyline>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+          <rect x="6" y="14" width="12" height="8"></rect>
+        </svg>
+        <span id="ui-tab-pocket">口袋速查卡</span>
+      </button>
+    </nav>
+
+    <!-- PANEL 1: Rewriter & Scenario First-Aid -->
+    <section id="panel-rewriter" class="mode-panel active">
+      <div class="card">
+        <div class="section-label">
+          <span id="ui-step1-label">1. 选择情境轨道</span>
+        </div>
+
+        <div class="track-tabs" id="track-tabs"></div>
+
+        <div class="section-label" style="margin-top:6px;">
+          <span id="ui-step2-label">2. 点选高频卡点，或直接输入你的原话</span>
+        </div>
+
+        <div class="scenario-grid" id="scenario-grid"></div>
+
+        <div class="input-box-wrap">
+          <textarea
+            id="raw-input"
+            class="raw-textarea"
+            placeholder="例如：你每次都这么拖拉，说了多少遍了！"
+          ></textarea>
+          <div class="input-footer">
+            <div class="example-chips" id="example-chips"></div>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <button class="btn-ghost" id="btn-clear-input" type="button" style="display:none;">
+                <span id="ui-clear-btn">清空</span>
+              </button>
+              <button class="btn-primary" id="btn-rewrite" type="button">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="23 4 23 10 17 10"></polyline>
+                  <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                </svg>
+                <span id="ui-rewrite-btn">立即改写</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Results Output -->
+      <div class="results-stack" id="results-area">
+        <div class="result-meta">
+          <div class="framework-pill" id="result-framework"></div>
+          <div class="source-tag" id="result-source-tag"></div>
+        </div>
+
+        <!-- Trigger Alert -->
+        <div class="alert-card">
+          <div class="alert-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+              <line x1="12" y1="9" x2="12" y2="13"></line>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+            <span id="ui-alert-heading">踩雷提醒 · 为什么原话容易触发防御</span>
+          </div>
+          <p class="alert-body" id="result-alert-body"></p>
+          <div class="trigger-tags" id="result-trigger-tags"></div>
+        </div>
+
+        <!-- 3 Low-Defense Rewrites -->
+        <div>
+          <div class="section-label">
+            <span id="ui-rewrites-heading">3 句低防御改写 · 点击即可复制或收藏到口袋卡</span>
+          </div>
+          <div class="rewrite-grid" id="rewrite-grid"></div>
+        </div>
+
+        <!-- 2-Minute Action Anchor + Breathing Reset Timer -->
+        <div class="anchor-card">
+          <div class="anchor-content">
+            <div class="anchor-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              <span id="ui-anchor-heading">2 分钟行动锚点</span>
+            </div>
+            <p class="anchor-text" id="result-anchor-text"></p>
+            <p class="anchor-cue" id="result-anchor-cue"></p>
+          </div>
+
+          <div class="timer-widget">
+            <div class="breath-ring" id="breath-ring">90s</div>
+            <div class="timer-info">
+              <span class="timer-phase" id="timer-phase">90 秒暂停重置</span>
+              <span class="timer-sub" id="timer-sub">吸 4 秒 · 呼 6 秒</span>
+            </div>
+            <button class="btn-secondary" id="btn-timer-toggle" type="button" style="min-width:68px;">
+              <span id="ui-timer-start">开始</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 2: Custom AI Prompt Generator -->
+    <section id="panel-prompt" class="mode-panel">
+      <div class="card">
+        <div class="section-label">
+          <span id="ui-prompt-title">自定义 AI 深度改写指令生成器</span>
+        </div>
+        <p style="font-size:13.5px; color:var(--ink-secondary); margin-bottom:16px;" id="ui-prompt-desc">
+          遇到更复杂或私密的沟通卡点？填入背景与条件，生成一段结构化指令，直接粘贴到 Gemini / ChatGPT / Claude 获取更贴合语境的深度改写（纯本地生成，无数据上传）。
+        </p>
+
+        <div class="form-grid">
+          <div class="field-group">
+            <label class="field-label" for="p-relationship" id="ui-p-rel-label">关系对象</label>
+            <select id="p-relationship" class="select-input"></select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="p-tone" id="ui-p-tone-label">希望的语气</label>
+            <select id="p-tone" class="select-input"></select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="p-framework" id="ui-p-fw-label">参考心理学框架</label>
+            <select id="p-framework" class="select-input"></select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="p-lang" id="ui-p-lang-label">输出语言</label>
+            <select id="p-lang" class="select-input">
+              <option value="zh">简体中文</option>
+              <option value="en">English</option>
+              <option value="bi">中英双语 / Bilingual</option>
+            </select>
+          </div>
+
+          <div class="field-group full">
+            <label class="field-label" for="p-situation" id="ui-p-sit-label">刚刚发生了什么（简述事实）</label>
+            <textarea id="p-situation" class="text-area-lg" placeholder="例如：周五晚上我忙完回家看到水槽堆满碗，孩子还在刷平板，我情绪一下子就上来了。"></textarea>
+          </div>
+
+          <div class="field-group full">
+            <label class="field-label" for="p-blunt" id="ui-p-blunt-label">我差点脱口而出的原话（可选）</label>
+            <input id="p-blunt" class="text-input" type="text" placeholder="例如：我每天累死累活，你们就没有一个人能搭把手吗！" />
+          </div>
+        </div>
+
+        <div class="prompt-output-box">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+            <span style="font-size:13px; font-weight:700; color:var(--accent);" id="ui-p-ready-label">可复制的提示词（已实时生成）</span>
+            <button class="btn-primary" id="btn-copy-prompt" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span id="ui-copy-prompt-btn">复制完整指令</span>
+            </button>
+          </div>
+          <pre class="prompt-pre" id="prompt-preview"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 3: Printable Pocket Cheat Sheet -->
+    <section id="panel-pocket" class="mode-panel">
+      <div class="pocket-toolbar">
+        <div>
+          <strong style="font-size:15px;" id="ui-pocket-heading">A4 / Letter 一页纸急救速查卡</strong>
+          <div style="font-size:12.5px; color:var(--ink-secondary);" id="ui-pocket-sub">可打印贴在书桌、冰箱或存进手机相册，紧张时直接照着读。</div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button class="btn-secondary" id="btn-load-essentials" type="button">
+            <span id="ui-load-essentials">填入精选 6 句</span>
+          </button>
+          <button class="btn-secondary" id="btn-clear-favs" type="button">
+            <span id="ui-clear-favs">清空收藏</span>
+          </button>
+          <button class="btn-primary" id="btn-print-sheet" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 6 2 18 2 18 9"></polyline>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+              <rect x="6" y="14" width="12" height="8"></rect>
+            </svg>
+            <span id="ui-print-btn">打印 / 存为 PDF</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="sheet-paper">
+        <div class="sheet-header">
+          <div>
+            <div class="sheet-title" id="ui-sheet-title">好好说 · 沟通急救口袋卡</div>
+            <div class="sheet-sub" id="ui-sheet-sub">先稳住身体，再打开对话 · 收藏于本地浏览器</div>
+          </div>
+          <div style="text-align:right; font-size:11.5px; color:var(--ink-tertiary);" id="sheet-date"></div>
+        </div>
+
+        <div id="sheet-content"></div>
+
+        <div class="sheet-micro-footer">
+          <span id="ui-sheet-breath-reminder">身体重置锚点：停顿 3 秒 → 双肩下沉 → 吸 4 秒、呼 6 秒 × 3 轮。</span>
+          <span id="ui-sheet-disclaimer-short">日常沟通练习参考，非专业心理咨询。</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <div id="ui-footer-disclaimer">
+        本工具仅提供日常沟通练习与情绪降温参考，不构成专业心理咨询、婚姻治疗或医疗建议。如处于持续危机或需要专业支持，请联系持证咨询师。
+      </div>
+      <div class="footer-meta">
+        <span id="ui-footer-credits">参考公开心理学框架：非暴力沟通（NVC 四步法）、温和开场与修复尝试（Gentle Startup &amp; Repair Attempts）、先连接再引导（Connect-then-Redirect）、微习惯与接地重置（Micro-Habit / Grounding Resets）。</span>
+        <span id="ui-footer-privacy">纯本地运行 · 收藏与输入仅保存在当前浏览器</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Printable PDF Pack Preview Modal (non-intrusive monetization-ready teaser) -->
+  <div class="modal-backdrop" id="pack-modal" role="dialog" aria-modal="true" aria-labelledby="modal-pack-title">
+    <div class="modal-card">
+      <button class="modal-close" id="btn-close-modal" type="button" aria-label="Close modal">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <div class="framework-pill" style="margin-bottom:10px;" id="ui-modal-badge">预览企划 · 敬请期待</div>
+      <h2 id="modal-pack-title" style="font-size:20px; font-weight:750; margin-bottom:6px;">可打印沟通急救卡片包（PDF 进阶版）</h2>
+      <p style="font-size:13.5px; color:var(--ink-secondary); line-height:1.6;" id="ui-modal-desc">
+        当前网页版免费开放所有核心急救改写与一页纸速查打印。后续进阶 PDF 卡片包将整理成适合家庭冰箱贴、手机锁屏与双语打印的高颜值套组：
+      </p>
+
+      <div class="pack-preview-grid">
+        <div class="pack-mini-card">
+          <strong id="ui-pm1-t">伴侣修复 24 卡</strong>
+          <span id="ui-pm1-d">冷战破冰、家务分工、边界与财务对话</span>
+        </div>
+        <div class="pack-mini-card">
+          <strong id="ui-pm2-t">亲子不吼 24 卡</strong>
+          <span id="ui-pm2-d">作业拖延、屏幕管理、情绪崩溃与自驱力</span>
+        </div>
+        <div class="pack-mini-card">
+          <strong id="ui-pm3-t">90 秒自我重置卡</strong>
+          <span id="ui-pm3-d">反刍停机、羞愧感安抚与职场刺痛回应</span>
+        </div>
+        <div class="pack-mini-card">
+          <strong id="ui-pm4-t">中英双语排版</strong>
+          <span id="ui-pm4-d">A4 / Letter 打印版 + 手机锁屏速查尺寸</span>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end;">
+        <button class="btn-secondary" id="btn-modal-print-now" type="button">
+          <span id="ui-modal-print-free">先体验免费速查卡打印</span>
+        </button>
+        <button class="btn-primary" id="btn-modal-close-ok" type="button">
+          <span id="ui-modal-ok">知道了</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // --- Original Content Database (100% original wording, referencing only public frameworks by name) ---
+      const UI_TEXT = {
+        zh: {
+          brandTitle: '好好说 · 沟通话术急救站',
+          brandSub: '情绪升温 10 秒内，把脱口而出的狠话换成能被听见的话',
+          navFavShort: '速查卡',
+          langLabel: 'EN',
+          heroH1: '先降温，再好好说',
+          heroP: '选一个常见卡点，或直接贴上你此刻最想脱口而出的原话，立刻获得低防御改写与 2 分钟身体重置。',
+          packCta: '进阶可打印卡片包',
+          tabRewriter: '急救改写',
+          tabPrompt: 'AI 改写指令',
+          tabPocket: '口袋速查卡',
+          step1Label: '1. 选择情境轨道',
+          step2Label: '2. 点选高频卡点，或直接输入你的原话',
+          rawPlaceholder: '例如：你每次都这么拖拉，说了多少遍了！',
+          examplePrefix: '试试：',
+          clearBtn: '清空',
+          rewriteBtn: '立即改写',
+          alertHeading: '踩雷提醒 · 为什么原话容易触发防御',
+          rewritesHeading: '3 句低防御改写 · 点击即可复制或收藏到口袋卡',
+          anchorHeading: '2 分钟行动锚点',
+          timerPhaseIdle: '90 秒暂停重置',
+          timerSubIdle: '吸 4 秒 · 呼 6 秒',
+          timerInhale: '慢慢吸气…',
+          timerExhale: '缓缓呼气…',
+          timerDone: '身体已回稳，可以开口了',
+          timerStart: '开始',
+          timerStop: '暂停',
+          copy: '复制',
+          copied: '已复制',
+          favAdd: '收藏到速查卡',
+          favAdded: '已从速查卡移除',
+          styleLabels: [
+            { badge: '温和直说 / NVC 版', num: '1' },
+            { badge: '简短降温 / 暂停版', num: '2' },
+            { badge: '合作解决 / 邀约版', num: '3' }
+          ],
+          sourceScenario: '情境急救模板',
+          sourceCustom: '原话智能拆解 + 情境融合',
+          promptTitle: '自定义 AI 深度改写指令生成器',
+          promptDesc: '遇到更复杂或私密的沟通卡点？填入背景与条件，生成一段结构化指令，直接粘贴到 Gemini / ChatGPT / Claude 获取更贴合语境的深度改写（纯本地生成，无数据上传）。',
+          pRelLabel: '关系对象',
+          pToneLabel: '希望的语气',
+          pFwLabel: '参考心理学框架',
+          pLangLabel: '输出语言',
+          pSitLabel: '刚刚发生了什么（简述事实）',
+          pSitPlaceholder: '例如：周五晚上我忙完回家看到水槽堆满碗，孩子还在刷平板，我情绪一下子就上来了。',
+          pBluntLabel: '我差点脱口而出的原话（可选）',
+          pBluntPlaceholder: '例如：我每天累死累活，你们就没有一个人能搭把手吗！',
+          pReadyLabel: '可复制的提示词（已实时生成）',
+          copyPromptBtn: '复制完整指令',
+          pocketHeading: 'A4 / Letter 一页纸急救速查卡',
+          pocketSub: '可打印贴在书桌、冰箱或存进手机相册，紧张时直接照着读。',
+          loadEssentials: '填入精选 6 句',
+          clearFavs: '清空收藏',
+          printBtn: '打印 / 存为 PDF',
+          sheetTitle: '好好说 · 沟通急救口袋卡',
+          sheetSub: '先稳住身体，再打开对话 · 收藏于本地浏览器',
+          sheetBreath: '身体重置锚点：停顿 3 秒 → 双肩下沉 → 吸 4 秒、呼 6 秒 × 3 轮。',
+          sheetDisclaimerShort: '日常沟通练习参考，非专业心理咨询。',
+          emptyFavs: '还没有收藏的急救句。在「急救改写」页点击书签，或一键填入精选 6 句体验打印排版。',
+          footerDisclaimer: '本工具仅提供日常沟通练习与情绪降温参考，不构成专业心理咨询、婚姻治疗或医疗建议。如处于持续危机或需要专业支持，请联系持证咨询师。',
+          footerCredits: '参考公开心理学框架：非暴力沟通（NVC 四步法）、温和开场与修复尝试（Gentle Startup & Repair Attempts）、先连接再引导（Connect-then-Redirect）、微习惯与接地重置（Micro-Habit / Grounding Resets）。',
+          footerPrivacy: '纯本地运行 · 收藏与输入仅保存在当前浏览器',
+          modalBadge: '预览企划 · 敬请期待',
+          modalTitle: '可打印沟通急救卡片包（PDF 进阶版）',
+          modalDesc: '当前网页版免费开放所有核心急救改写与一页纸速查打印。后续进阶 PDF 卡片包将整理成适合家庭冰箱贴、手机锁屏与双语打印的高颜值套组：',
+          pm1t: '伴侣修复 24 卡',
+          pm1d: '冷战破冰、家务分工、边界与财务对话',
+          pm2t: '亲子不吼 24 卡',
+          pm2d: '作业拖延、屏幕管理、情绪崩溃与自驱力',
+          pm3t: '90 秒自我重置卡',
+          pm3d: '反刍停机、羞愧感安抚与职场刺痛回应',
+          pm4t: '中英双语排版',
+          pm4d: 'A4 / Letter 打印版 + 手机锁屏速查尺寸',
+          modalPrintFree: '先体验免费速查卡打印',
+          modalOk: '知道了',
+          toastCopied: '已复制到剪贴板',
+          toastFavAdd: '已加入口袋速查卡',
+          toastFavDel: '已移出口袋速查卡',
+          toastLoaded: '已填入 6 句精选急救话术',
+          toastCleared: '已清空收藏',
+          remove: '移除'
+        },
+        en: {
+          brandTitle: 'Speak Well · Communication First-Aid',
+          brandSub: 'Turn heated reactions into calm, low-defense words in 10 seconds',
+          navFavShort: 'Pocket Card',
+          langLabel: '中文',
+          heroH1: 'Cool down first, then speak well',
+          heroP: 'Pick a tense moment or type the blunt sentence you almost blurted out—get instant low-defense rewrites and a 2-minute grounding reset.',
+          packCta: 'Printable PDF Pack',
+          tabRewriter: 'First-Aid Rewriter',
+          tabPrompt: 'AI Prompt Builder',
+          tabPocket: 'Pocket Sheet',
+          step1Label: '1. Choose a track',
+          step2Label: '2. Pick a common moment, or type your raw sentence',
+          rawPlaceholder: 'e.g., You always drag your feet—how many times do I have to say it?!',
+          examplePrefix: 'Try:',
+          clearBtn: 'Clear',
+          rewriteBtn: 'Rewrite Now',
+          alertHeading: 'Trigger Alert · Why the blunt phrasing sparks defensiveness',
+          rewritesHeading: '3 Low-Defense Rewrites · Tap to copy or save to your pocket card',
+          anchorHeading: '2-Minute Action Anchor',
+          timerPhaseIdle: '90-sec pause reset',
+          timerSubIdle: 'Inhale 4s · Exhale 6s',
+          timerInhale: 'Breathe in slowly…',
+          timerExhale: 'Exhale gently…',
+          timerDone: 'Reset complete. Ready when you are.',
+          timerStart: 'Start',
+          timerStop: 'Pause',
+          copy: 'Copy',
+          copied: 'Copied',
+          favAdd: 'Save to pocket card',
+          favAdded: 'Remove from pocket card',
+          styleLabels: [
+            { badge: 'Gentle & Direct (NVC)', num: '1' },
+            { badge: 'Short Reset / Pause', num: '2' },
+            { badge: 'Collaborative Invite', num: '3' }
+          ],
+          sourceScenario: 'Scenario Template',
+          sourceCustom: 'Custom Pattern Analysis + Template',
+          promptTitle: 'Custom AI Rewrite Prompt Generator',
+          promptDesc: 'Facing a nuanced moment? Fill in the context below to build a copy-ready prompt for Gemini, ChatGPT, or Claude (100% client-side, nothing uploaded).',
+          pRelLabel: 'Relationship',
+          pToneLabel: 'Desired Tone',
+          pFwLabel: 'Psychology Framework',
+          pLangLabel: 'Output Language',
+          pSitLabel: 'What happened (brief facts)',
+          pSitPlaceholder: 'e.g., I walked in exhausted on Friday evening, saw dishes stacked in the sink and screens still on, and felt a wave of frustration.',
+          pBluntLabel: 'What I wanted to blurt out (optional)',
+          pBluntPlaceholder: 'e.g., I work nonstop all day—does nobody here care to help out?!',
+          pReadyLabel: 'Copy-ready prompt (live preview)',
+          copyPromptBtn: 'Copy Full Prompt',
+          pocketHeading: 'A4 / Letter 1-Page Emergency Cheat Sheet',
+          pocketSub: 'Print for your fridge or desk, or save as PDF for quick glances when emotions spike.',
+          loadEssentials: 'Load 6 Essentials',
+          clearFavs: 'Clear All',
+          printBtn: 'Print / Save PDF',
+          sheetTitle: 'Speak Well · Pocket Cheat Sheet',
+          sheetSub: 'Ground the body first, then open the conversation · Stored locally',
+          sheetBreath: 'Reset cue: Pause 3s → drop shoulders → inhale 4s, exhale 6s × 3 rounds.',
+          sheetDisclaimerShort: 'Everyday practice reference only; not professional therapy.',
+          emptyFavs: 'No saved scripts yet. Bookmark rewrites from the First-Aid tab, or load 6 essential starters to preview the print layout.',
+          footerDisclaimer: 'This tool is for everyday communication practice and emotional cooling only. It does not constitute professional counseling, couples therapy, or medical advice. If you are in ongoing crisis or need clinical support, please contact a licensed professional.',
+          footerCredits: 'Grounded in public frameworks: Nonviolent Communication (NVC 4-step), Gentle Startup & Repair Attempts, Connect-then-Redirect parenting, and Micro-Habit / Grounding Resets.',
+          footerPrivacy: '100% client-side · Saved cards stay only in your browser',
+          modalBadge: 'Coming Soon · Preview',
+          modalTitle: 'Printable Communication Card Pack (PDF Edition)',
+          modalDesc: 'This web tool keeps all core rewrites and 1-page printing free. The upcoming PDF card pack will bundle beautifully typeset cards for fridge magnets, desks, and phone lock screens:',
+          pm1t: '24 Partner Repair Cards',
+          pm1d: 'Silent standoffs, chores, budgets, and repair attempts',
+          pm2t: '24 Calm Parenting Cards',
+          pm2d: 'Homework, screens, backtalk, and intrinsic motivation',
+          pm3t: 'Self-Reset Micro Cards',
+          pm3d: '90-sec pauses, rumination loops, and boundary phrasing',
+          pm4t: 'Bilingual EN / 中文 Print',
+          pm4d: 'A4 / Letter sheets + mobile lock-screen wallpapers',
+          modalPrintFree: 'Try Free Cheat Sheet Print',
+          modalOk: 'Got it',
+          toastCopied: 'Copied to clipboard',
+          toastFavAdd: 'Saved to pocket card',
+          toastFavDel: 'Removed from pocket card',
+          toastLoaded: 'Loaded 6 essential scripts',
+          toastCleared: 'Cleared saved cards',
+          remove: 'Remove'
+        }
+      };
+
+      const TRACKS = [
+        { id: 'partner', icon: '🤝', zh: '伴侣 / 婚姻', en: 'Partner & Marriage' },
+        { id: 'parenting', icon: '🌱', zh: '亲子 / 育儿', en: 'Parenting' },
+        { id: 'self', icon: '🫧', zh: '自我降温', en: 'Self-Reset' }
+      ];
+
+      const SCENARIOS = [
+        // --- PARTNER ---
+        {
+          id: 'p_coldwar',
+          track: 'partner',
+          title: { zh: '冷战想破冰', en: 'Breaking a silent standoff' },
+          framework: { zh: '温和开场与修复尝试（Gentle Startup & Repair）', en: 'Gentle Startup & Repair Attempts' },
+          sampleRaw: {
+            zh: '你到底想冷战到什么时候？有话不能直说吗！',
+            en: 'How long are you going to give me the silent treatment? Just talk!'
+          },
+          alert: {
+            zh: '用质问句逼对方立刻表态，容易把原本的“保护性退缩”推成“防御性对抗”。破冰的关键是先降低威胁感，表达你想修复关系的意愿。',
+            en: 'Demanding an immediate reaction turns protective withdrawal into sharper defensiveness. Ice-breaking works best when you signal safety and shared care first.'
+          },
+          tags: { zh: ['质问逼迫', '情绪定性'], en: ['Cornering question', 'Blaming tone'] },
+          rewrites: [
+            {
+              zh: '我注意到我们刚才都安静下来了，我有点难受，也不想我们一直隔着墙。你现在方便听我说两分钟，还是需要再缓一会儿？',
+              en: 'I noticed we both went quiet, and I feel uneasy having this distance between us. Are you up for talking for two minutes now, or would you rather take a little more space?'
+            },
+            {
+              zh: '我刚才语气也急了。我不催你马上讲，晚点你准备好了随时叫我，我愿意先听你的想法。',
+              en: 'My tone got sharp earlier. I won’t rush you—let me know whenever you feel ready, and I’ll start by listening.'
+            },
+            {
+              zh: '我们现在都在气头上，不如先把刚才那件事放一边。今晚饭后挑个 15 分钟，像队友一样重新聊聊，行吗？',
+              en: 'We’re both drained right now. Could we park this for a bit and give it 15 calm minutes after dinner tonight, as teammates?'
+            }
+          ],
+          notes: [
+            { zh: '先陈述观察与自身感受，再把“开口的节奏”交还对方。', en: 'States observation + feeling, then gives the partner choice over timing.' },
+            { zh: '主动认领自己那一半情绪，最能迅速软化僵局。', en: 'Owning your half softens tension faster than explaining who started it.' },
+            { zh: '给出具体时间锚点，避免沉默无限拖长。', en: 'Sets a gentle return time so silence doesn’t drift indefinitely.' }
+          ],
+          anchor: {
+            zh: '走过去之前，先把双手摊开、双肩往下沉 2 厘米；只说开场第一句，说完停顿 3 秒留出呼吸空间。',
+            en: 'Before approaching, unclench your hands and drop your shoulders. Deliver only the first sentence, then pause for 3 full seconds.'
+          },
+          cue: {
+            zh: '微习惯提示：每次想说“你为什么不理我”时，先默念“我也在乎我们的连接”。',
+            en: 'Micro-habit cue: When you feel the urge to ask “Why won’t you talk?”, silently swap in “I care about staying connected.”'
+          }
+        },
+        {
+          id: 'p_chores',
+          track: 'partner',
+          title: { zh: '觉得没分担家务/育儿', en: 'Unbalanced chores / parenting load' },
+          framework: { zh: '非暴力沟通（NVC 四步法）', en: 'Nonviolent Communication (NVC 4-Step)' },
+          sampleRaw: {
+            zh: '我每天累死累活，你就从来不主动管一下家里！',
+            en: 'I do everything around here—you never lift a finger without being told!'
+          },
+          alert: {
+            zh: '“从来/总是”这类全称词会抹掉对方做过的部分，让对话瞬间偏离“怎么分工”，变成“辩论谁付出更多”。',
+            en: 'Words like “never” or “always” erase past effort and shift the chat from solving the workload to keeping score.'
+          },
+          tags: { zh: ['绝对化概括', '翻旧账感', '指责人格'], en: ['All-or-nothing label', 'Scorekeeping'] },
+          rewrites: [
+            {
+              zh: '这周晚上收厨房和盯作业基本都是我在扛，我现在挺疲惫的，希望能更有被支持的感觉。明天起你能固定接手其中一块吗？',
+              en: 'This week I handled most of the kitchen cleanup and homework check-ins, and I’m feeling stretched thin. I’d love more shared support—could you own one of those pieces starting tomorrow?'
+            },
+            {
+              zh: '我今天能量见底了，不想发脾气。今晚这堆碗和睡前准备，你能帮我挑一样先弄吗？',
+              en: 'My battery is at zero today and I don’t want to snap. Between the dishes and bedtime prep tonight, could you take one off my plate?'
+            },
+            {
+              zh: '最近家里的事有点乱，我们都挺辛苦的。周末花 10 分钟把各自负责的“隐形家务”写清楚、重新排个班吧？',
+              en: 'Household stuff has felt heavy for both of us lately. Could we spend 10 minutes this weekend writing down the invisible tasks and balancing ownership?'
+            }
+          ],
+          notes: [
+            { zh: '聚焦“本周的具体事实 + 我的负荷 + 可执行请求”。', en: 'Anchors in concrete facts, personal bandwidth, and a clear ask.' },
+            { zh: '二选一的小请求比笼统抱怨“多帮点忙”更容易立刻落地。', en: 'An A-or-B request lands much faster than a vague plea to “help more.”' },
+            { zh: '把问题从“你不够体贴”转为“我们共同优化排班表”。', en: 'Shifts the frame from character flaw to system design.' }
+          ],
+          anchor: {
+            zh: '开口前在手机备忘录里只写下 1 件今晚最需要交接的具体事项，不要把过去三年的账打包进来。',
+            en: 'Jot down just ONE specific task to hand off tonight before speaking—leave last month’s ledger out of this conversation.'
+          },
+          cue: {
+            zh: '微习惯提示：用“这一件归你全权负责（含提醒）”代替事无巨细地叮嘱。',
+            en: 'Micro-habit cue: Ask for full ownership of one task (including noticing when it’s due), rather than task-by-task reminders.'
+          }
+        },
+        {
+          id: 'p_interrupt',
+          track: 'partner',
+          title: { zh: '沟通时突然防御/打断', en: 'Defensiveness or interrupting' },
+          framework: { zh: '温和开场与修复尝试（Gentle Startup & Repair）', en: 'Gentle Startup & Repair Attempts' },
+          sampleRaw: {
+            zh: '你能不能先闭嘴听我说完！每次都急着辩解！',
+            en: 'Stop interrupting and stop making excuses every single time!'
+          },
+          alert: {
+            zh: '“闭嘴/辩解”直接点燃对方的羞愧与防卫机制，接下来双方往往会比谁嗓门大，核心诉求反而没人听见。',
+            en: 'Calling it “excuses” or telling someone to stop talking sparks shame and escalates volume while burying your actual point.'
+          },
+          tags: { zh: ['命令式压制', '动机揣测'], en: ['Commanding tone', 'Assuming intent'] },
+          rewrites: [
+            {
+              zh: '我知道你也有很重要的角度想解释，我先花一分钟把我的感受讲完，然后我全神贯注听你的，好吗？',
+              en: 'I know you have an important side to share too. Let me finish my thought in one minute, and then I’ll give you my full attention—okay?'
+            },
+            {
+              zh: '等等，我们好像开始抢话了。深呼吸两秒，你先说完，还是我先说完？',
+              en: 'Hold on, we’re talking over each other. Let’s take two seconds—should you finish first, or should I?'
+            },
+            {
+              zh: '我不是想指责你做错了，只是很希望先确认我被听懂了。你听完可以先复述一句你理解的重点吗？',
+              en: 'I’m not trying to prove you wrong; I just want to feel heard first. Once I finish, could you reflect back the main point you heard?'
+            }
+          ],
+          notes: [
+            { zh: '先肯定对方“有话想说”，对方就不需要拼命抢话来保护自己。', en: 'Validating their turn lowers the panic to jump in and defend.' },
+            { zh: '给“打断”贴上中性标签（抢话），而不是攻击动机（辩解）。', en: 'Names the pacing issue neutrally instead of attacking motive.' },
+            { zh: '把争辩变成“确认理解”的小练习，立刻拉慢语速。', en: 'Turns a debate into a quick check-for-understanding loop.' }
+          ],
+          anchor: {
+            zh: '如果被打断，先轻轻抬起一只手掌做“慢一点”的手势，放低 10% 的音量再开口，音量越低越容易被听见。',
+            en: 'Raise one open palm gently, drop your speaking volume by 10%, and slow your pace—quieter voices pull people to listen.'
+          },
+          cue: {
+            zh: '微习惯提示：先问“我能把这句话说完吗”，而不是“你为什么又打断我”。',
+            en: 'Micro-habit cue: Ask “Can I finish this thought?” instead of “Why do you keep interrupting?”'
+          }
+        },
+        {
+          id: 'p_money',
+          track: 'partner',
+          title: { zh: '财务或计划意见冲突', en: 'Budget or planning disagreement' },
+          framework: { zh: '非暴力沟通（NVC 四步法）', en: 'Nonviolent Communication (NVC 4-Step)' },
+          sampleRaw: {
+            zh: '你花钱怎么这么没计划！到底有没有为家里想过！',
+            en: 'You have zero discipline with money! Do you ever think about our future?!'
+          },
+          alert: {
+            zh: '钱和计划背后往往藏着不同的底层需求：安全感 vs 自由度/放松。直接否定对方的消费或安排，会被解读成“不尊重我的判断”。',
+            en: 'Money clashes usually hide competing values: security vs. breathing room. Attacking their judgment turns a budget question into a loyalty trial.'
+          },
+          tags: { zh: ['人身否定', '价值绑架'], en: ['Character attack', 'Guilt framing'] },
+          rewrites: [
+            {
+              zh: '看到这笔超出预期的开销，我心里有点发紧，因为我比较需要安全垫。对你来说，这笔支出当时最重要的意义是什么？',
+              en: 'Seeing that unexpected expense made me anxious because I rely on a safety cushion to feel calm. What felt most important about it for you?'
+            },
+            {
+              zh: '关于预算/行程我们俩现在的重点不太一样。今天先不做决定，各自写下最在乎的 2 个底线，明天再对表。',
+              en: 'We’re optimizing for different things on this plan. Let’s pause the decision today, each list our top 2 priorities, and compare notes tomorrow.'
+            },
+            {
+              zh: '我既想守住我们的安全感，也不想让你觉得处处受限。我们能不能定一个“免审批自由额度”，大额的再一起拍板？',
+              en: 'I want us both to feel secure without feeling policed. Could we agree on a no-questions-asked personal buffer and check in together above that line?'
+            }
+          ],
+          notes: [
+            { zh: '用“我需要安全垫”替代“你没计划”，同时好奇对方的需求。', en: 'Names your need for security while staying curious about theirs.' },
+            { zh: '把情绪性争吵切换为异步写清单，理智很快回归。', en: 'Moving from live arguing to two short written lists restores calm.' },
+            { zh: '“自由额度”是兼顾双方自治感与共同目标的务实结构。', en: 'Protects autonomy and shared goals with one clean rule.' }
+          ],
+          anchor: {
+            zh: '谈钱或大计划时，尽量并排坐而不是面对面站着；面前放一张纸或白板，把注意力引向数字和方案，而不是彼此的脸。',
+            en: 'Sit side by side instead of facing off. Put a notepad between you so both pairs of eyes look at the numbers rather than glaring at each other.'
+          },
+          cue: {
+            zh: '微习惯提示：先问“你最担心失去什么”，通常就能摸到冲突的真正核心。',
+            en: 'Micro-habit cue: Ask “What are you most afraid of losing here?” to uncover the real need underneath.'
+          }
+        },
+        {
+          id: 'p_repair',
+          track: 'partner',
+          title: { zh: '吵完后想主动修复', en: 'Repairing after an argument' },
+          framework: { zh: '温和开场与修复尝试（Gentle Startup & Repair）', en: 'Gentle Startup & Repair Attempts' },
+          sampleRaw: {
+            zh: '行了行了都是我的错行了吧，别闹了！',
+            en: 'Fine, whatever, it’s all my fault—happy now?!'
+          },
+          alert: {
+            zh: '带刺的“假道歉”会让对方觉得情绪被敷衍和堵回去，反而比不道歉更伤信任。真正的修复不需要谁全盘认错，只需要承认彼此都疼了。',
+            en: 'A sarcastic “fine, my fault” shuts the door on emotional repair and stings more than silence. Real repair only needs honesty about your own part.'
+          },
+          tags: { zh: ['反讽敷衍', '情感撤回'], en: ['Sarcastic apology', 'Dismissal'] },
+          rewrites: [
+            {
+              zh: '刚才我情绪失控说重了话，对不起。哪怕我们观点还有分歧，也不该用那种语气伤到你。',
+              en: 'I’m sorry I lost my cool and spoke harshly earlier. Even when we disagree, I don’t want to hurt you with my tone.'
+            },
+            {
+              zh: '我还在消化刚才的事，但我不想带着怨气睡觉。能先给我一个抱抱/倒杯温水，明天白天再慢慢聊吗？',
+              en: 'I’m still processing what happened, and I don’t want us to go to bed as strangers. Could we call a truce tonight and revisit it calmly tomorrow?'
+            },
+            {
+              zh: '刚才那段我们都挺委屈的。下次如果我再觉得快顶不住了，我争取先喊“暂停 10 分钟”，我们一起改这个老剧本。',
+              en: 'That felt rough for both of us. Next time I feel myself boiling over, I’ll try calling a 10-minute timeout so we don’t replay the same script.'
+            }
+          ],
+          notes: [
+            { zh: '把“观点分歧”和“伤害性语气”分开道歉，不委屈自己也足够真诚。', en: 'Separates disagreeing from hurtful tone—sincere without self-erasure.' },
+            { zh: '修复情绪连接不必等到问题 100% 解决之后。', en: 'Emotional safety can be restored before the logistics are solved.' },
+            { zh: '顺手约定下一次的微信号，把一次冲突变成升级关系的机会。', en: 'Builds one concrete exit ramp for the next tense loop.' }
+          ],
+          anchor: {
+            zh: '发完一句真诚的修复信息或说完后，顺手做一件微小的善意动作（比如递一杯温水、盖好毯子），让身体先收到“安全”的信号。',
+            en: 'Pair your repair words with one tiny physical kindness—a glass of warm water or adjusting a blanket—to signal safety to the nervous system.'
+          },
+          cue: {
+            zh: '微习惯提示：好道歉 = “我具体哪里做得不好 + 我理解这让你有什么感受 + 下次怎么做”。',
+            en: 'Micro-habit cue: Good repair = specific part owned + impact acknowledged + one small tweak for next time.'
+          }
+        },
+
+        // --- PARENTING ---
+        {
+          id: 'k_homework',
+          track: 'parenting',
+          title: { zh: '催作业/拖延快要发火', en: 'Homework procrastination' },
+          framework: { zh: '先连接再引导（Connect-then-Redirect）', en: 'Connect-then-Redirect Parenting' },
+          sampleRaw: {
+            zh: '你每次都这么拖拉，说了多少遍了！怎么一点都不长记性！',
+            en: 'You always drag your feet! How many times do I have to tell you to focus?!'
+          },
+          alert: {
+            zh: '大喊和贴标签（“拖拉/不长记性”）会让孩子的大脑立刻切进“躲避或僵住”模式，前额叶的专注与启动能力反而掉线。',
+            en: 'Shouting and labeling (“lazy/forgetful”) flip a child’s brain into fight-or-freeze, knocking out the exact focus circuits needed to start homework.'
+          },
+          tags: { zh: ['全称指责', '负面贴标签', '情绪传染'], en: ['Generalization', 'Labeling', 'Escalating voice'] },
+          rewrites: [
+            {
+              zh: '我知道刚放学不想立刻写作业确实挺难启动的。我们现在定个 2 分钟小计时器，只先做第 1 题热个身，好吗？',
+              en: 'Switching into homework mode after school really is tough. Let’s set a 2-minute timer and just tackle question #1 to get rolling—deal?'
+            },
+            {
+              zh: '我声音快变大了，说明我有点着急，我先去喝口水缓半分钟。回来我们一起挑一件你最想先解决的。',
+              en: 'My voice is getting tense, which means I’m feeling rushed. I’ll grab a sip of water for 30 seconds, then we’ll pick the easiest one to start.'
+            },
+            {
+              zh: '你更想先用 15 分钟写完最轻松的，还是把最难的先啃掉？选完告诉我，我坐在旁边陪你起头。',
+              en: 'Would you rather knock out the easiest sheet in 15 minutes first, or get the tricky one out of the way? Your call—I’ll sit by you for the first minute.'
+            }
+          ],
+          notes: [
+            { zh: '先帮孩子把“巨大的任务”切小成 2 分钟热身动作，大幅降低阻力。', en: 'Shrinks the mountain into a painless 2-minute starter step.' },
+            { zh: '父母示范“自我喊停”，比要求孩子“别拖拉”更有力量。', en: 'Modeling a calm pause teaches self-regulation better than lecturing.' },
+            { zh: '提供两个你都能接受的选项，把掌控感还给孩子。', en: 'Bounded choices preserve dignity and spark follow-through.' }
+          ],
+          anchor: {
+            zh: '走进书桌前，先把手从门框上放下来，蹲下或坐到与孩子视线平齐的高度，用比平时慢一半的语速开口。',
+            en: 'Before speaking, sit or kneel down to eye level and speak at half your usual speed. Lower posture immediately cools tension.'
+          },
+          cue: {
+            zh: '微习惯提示：看到拖延时先问“是卡在不会做，还是不想启动？”，不要直接下指令。',
+            en: 'Micro-habit cue: Ask “Is it stuck-on-how, or hard-to-start?” before giving any reminder.'
+          }
+        },
+        {
+          id: 'k_backtalk',
+          track: 'parenting',
+          title: { zh: '孩子顶嘴或发脾气', en: 'Backtalk or meltdown' },
+          framework: { zh: '先连接再引导（Connect-then-Redirect）', en: 'Connect-then-Redirect Parenting' },
+          sampleRaw: {
+            zh: '你敢跟大人这么说话！再顶嘴今天就别想出去了！',
+            en: 'Don’t you dare talk back to me! Keep that attitude and you’re grounded!'
+          },
+          alert: {
+            zh: '在孩子情绪风暴最高点用权威压制或威胁，只会触发权力拉锯：孩子越觉得不被理解，就越用更大声的顶嘴来证明“我有声音”。',
+            en: 'Threatening punishments at the peak of a meltdown sparks a power struggle—the more unheard a kid feels, the louder they push back.'
+          },
+          tags: { zh: ['权威威胁', '火上浇油'], en: ['Power threat', 'Escalation'] },
+          rewrites: [
+            {
+              zh: '听得出来你现在真的很生气、很委屈。我可以陪你一起消化这个情绪，但大吼大叫的时候我没法听清你真正想说什么。',
+              en: 'I can tell you’re really frustrated right now. I’m on your side for the big feelings, and I still need you to speak without yelling so I can hear you.'
+            },
+            {
+              zh: '现在我们俩音量都太高了，不适合讲道理。我就在客厅沙发上，你觉得准备好能好好说的时候，随时叫我。',
+              en: 'Both of our volumes are too high to solve this right now. I’ll be on the couch—come find me when you’re ready to talk calmly.'
+            },
+            {
+              zh: '刚才那句话有点刺耳，我知道你其实是对规则不满。等气消了，我们一起想想下次怎么表达“我不同意”，既不伤人也能被我认真考虑。',
+              en: 'Those words came out sharp, and I know you’re really upset about the rule. Once the wave passes, let’s practice a way to disagree that I can actually consider.'
+            }
+          ],
+          notes: [
+            { zh: '接纳“情绪合理”，同时温和守住“表达方式有边界”。', en: 'Validates the feeling while holding a calm boundary on behavior.' },
+            { zh: '撤出拉锯战，但留下“我在附近”的安全信号。', en: 'Steps out of the power struggle without withdrawing love or safety.' },
+            { zh: '风暴过后再教“替代话术”，大脑这时才听得进去。', en: 'Saves the coaching lesson until both nervous systems cool down.' }
+          ],
+          anchor: {
+            zh: '双脚踩实地面，心里默数 5 秒再回应；记住一句话：孩子情绪失控时，你不需要加入他的风暴，你是那个稳住的锚。',
+            en: 'Plant both feet flat on the floor and count silently to 5 before replying. You don’t need to join their storm—be the steady anchor.'
+          },
+          cue: {
+            zh: '微习惯提示：先回一句“你真的很不想这样，对吧？”，往往能把音量瞬间拉低一半。',
+            en: 'Micro-habit cue: Opening with “You really didn’t want it to go that way, huh?” often cuts yelling in half.'
+          }
+        },
+        {
+          id: 'k_screen',
+          track: 'parenting',
+          title: { zh: '沉迷电子产品拉不走', en: 'Screen-time tug-of-war' },
+          framework: { zh: '先连接再引导（Connect-then-Redirect）', en: 'Connect-then-Redirect Parenting' },
+          sampleRaw: {
+            zh: '说了关掉还不关！整天就知道玩手机，眼睛不要了吗！',
+            en: 'Turn that off RIGHT NOW! You’re addicted—you’re ruining your eyes!'
+          },
+          alert: {
+            zh: '突然拔电源或强行夺走屏幕，相当于把人从高沉浸体验里猛拽出来，必然引发激烈反弹。过渡需要“预告 + 衔接动作”。',
+            en: 'Yanking a screen away abruptly jolts a kid’s brain out of deep reward focus. Smooth exits need a heads-up and a bridge to the next activity.'
+          },
+          tags: { zh: ['突然剥夺', '恐吓说教'], en: ['Abrupt cutoff', 'Scolding'] },
+          rewrites: [
+            {
+              zh: '这一局看起来正到关键时候。再过 5 分钟闹钟响，我们就把设备放回充电台，到时你想自己按关机还是我提醒你？',
+              en: 'Looks like you’re right in the middle of an exciting part. When the 5-minute timer chimes, it goes back on the charger—want to tap off yourself or have me remind you?'
+            },
+            {
+              zh: '我知道突然停下来很不过瘾。你可以先跟画面说声“明天见”，然后我们来切盘水果/搭 10 分钟积木。',
+              en: 'I know it’s hard to stop when it’s fun. Give it a quick save/pause, then come help me slice fruit or pick our next chill activity.'
+            },
+            {
+              zh: '今天因为关屏幕我们又闹得不太开心。周末一起定个“看得见的屏幕规则”吧，比如什么时候玩、玩多久，以及到了时间用哪首音乐收尾。',
+              en: 'Screen transitions felt rocky today. Let’s build a simple visual rule together this weekend—when it’s on, for how long, and a fun chime to wrap up.'
+            }
+          ],
+          notes: [
+            { zh: '先看见对方正在投入的内容，再给出可预期的倒计时。', en: 'Acknowledges immersion first, then gives a predictable landing strip.' },
+            { zh: '给大脑一个“过渡桥”（水果/洗手/拉伸），比干巴巴地说“关掉”顺滑得多。', en: 'Offers a concrete transition bridge instead of dropping into a vacuum.' },
+            { zh: '由孩子共同参与制定的规则，执行时抵触感最低。', en: 'Co-created rules earn far more buy-in than surprise crackdowns.' }
+          ],
+          anchor: {
+            zh: '提前 5 分钟走到孩子身边轻轻拍下肩膀、得到一句“嗯”的眼神确认后，再把沙漏或手机倒计时放在视线内。',
+            en: 'At the 5-minute mark, gently tap their shoulder, get brief eye contact, and place a visible timer nearby instead of shouting from another room.'
+          },
+          cue: {
+            zh: '微习惯提示：先聊一句“你刚通关到哪了？”再谈关机，阻力直接减半。',
+            en: 'Micro-habit cue: Ask one curious question about their game/video before asking them to pause it.'
+          }
+        },
+        {
+          id: 'k_fail',
+          track: 'parenting',
+          title: { zh: '考砸/比赛失利后的安慰', en: 'After a bad grade or loss' },
+          framework: { zh: '先连接再引导（Connect-then-Redirect）', en: 'Connect-then-Redirect Parenting' },
+          sampleRaw: {
+            zh: '早就叫你平时多努力了！现在知道后悔有什么用！',
+            en: 'I told you to study harder! No use crying about it now!'
+          },
+          alert: {
+            zh: '失利当天孩子内心已经在自我批判，“马后炮”式的说教会把“面对一次失败”加重成“觉得自己很糟糕”，让人不敢再尝试挑战。',
+            en: 'Kids are already judging themselves after a setback. “I told you so” turns a single stumble into lasting shame and makes them afraid to try again.'
+          },
+          tags: { zh: ['事后指责', '否定感受'], en: ['I-told-you-so', 'Minimizing hurt'] },
+          rewrites: [
+            {
+              zh: '这结果确实挺让人沮丧的，我知道你其实也很想做好。今天不分析原因，先抱一下，你想安安静静待会还是吃点喜欢的？',
+              en: 'That result really stings—I know how much you wanted it to go better. No analyzing today; want a hug, some quiet time, or a favorite snack?'
+            },
+            {
+              zh: '一次考试/比赛只是一张快门照，不代表你整个人。我陪你把难过先放一放，准备好聊时我们再看哪里可以微调。',
+              en: 'One test or game is just a snapshot, not your whole story. Let’s give the disappointment room tonight, and look at small tweaks whenever you’re ready.'
+            },
+            {
+              zh: '这次虽然没达到目标，但我看见你前几天坚持练的那几下其实进步很明显。等明天睡醒，你最想留住哪一点经验、试着换哪一个小方法？',
+              en: 'Even if the score wasn’t what you hoped, I saw real grit in how you practiced. Tomorrow, what’s one thing you want to keep and one tiny tweak to try next?'
+            }
+          ],
+          notes: [
+            { zh: '明确说“今天不分析原因”，能瞬间卸下孩子的戒备。', en: 'Saying “No analyzing today” immediately lowers emotional armor.' },
+            { zh: '把“单次表现”和“自我价值”清晰切开，保护抗挫力。', en: 'Separates one outcome from identity to protect resilience.' },
+            { zh: '聚焦“可控的小方法”而不是结果分数，引导成长型复盘。', en: 'Steers reflection toward one controllable adjustment, not blame.' }
+          ],
+          anchor: {
+            zh: '失利后的前 24 小时执行“只陪不复盘”原则：可以一起散步、投篮、喝热饮，把错题或战术留到情绪回稳之后。',
+            en: 'Follow a 24-hour “presence over post-mortem” rule: take a walk, shoot hoops, or share a warm drink before ever opening the test paper.'
+          },
+          cue: {
+            zh: '微习惯提示：先问“你现在最需要我做什么？”，而不是“这题为什么错了？”。',
+            en: 'Micro-habit cue: Ask “What would help most right now?” before “What went wrong?”'
+          }
+        },
+        {
+          id: 'k_autonomy',
+          track: 'parenting',
+          title: { zh: '希望培养自驱力而不是吼叫', en: 'Building autonomy without yelling' },
+          framework: { zh: '微习惯与自主支持（Micro-Habit & Autonomy）', en: 'Micro-Habit & Autonomy Support' },
+          sampleRaw: {
+            zh: '为什么什么事都要我当监工？你就不能自己自觉点吗！',
+            en: 'Why do I have to nag you about everything? Can’t you just be responsible?!'
+          },
+          alert: {
+            zh: '把“不够自觉”当成性格缺陷来抱怨，孩子只会觉得“反正你永远会提醒我”。自驱力靠的是“小步骤 + 自己核对”，而不是更严厉的催促。',
+            en: 'Complaining about “lack of responsibility” backfires—it teaches kids to wait for the nag. Autonomy grows from small ownership and self-check tools.'
+          },
+          tags: { zh: ['怨气监工', '缺乏抓手'], en: ['Nagging fatigue', 'No concrete tool'] },
+          rewrites: [
+            {
+              zh: '我发现我一直提醒你，咱们俩都不开心。从今天起我退后一步做“后援”，你自己来定这周的晚间顺序表，卡住了随时喊我。',
+              en: 'Constant reminders make both of us miserable. Starting today, I’m stepping back into a support role—you design your evening order, and ping me if you get stuck.'
+            },
+            {
+              zh: '如果满分是 10 分，你觉得自己现在能独立搞定的有几分？我们挑最简单的一件事，这周试着完全交给你自己管。',
+              en: 'Out of 10, how independent do you feel on your evening routine? Let’s pick just one easy piece and hand it 100% over to you this week.'
+            },
+            {
+              zh: '你希望我用什么方式提醒你最不烦？是在桌上贴张小便签、设个自己喜欢的闹钟，还是晚饭后你主动跟我报备一句？',
+              en: 'What kind of reminder feels least annoying to you—a sticky note, a timer song you pick, or checking in with me right after dinner?'
+            }
+          ],
+          notes: [
+            { zh: '坦诚说出“催促让我也不开心”，同时明确把指挥棒交回去。', en: 'Retires the micromanager role openly so the child can step up.' },
+            { zh: '从“最容易成功的一小件”开始练手，先攒信心。', en: 'Builds momentum with one tiny area of full ownership.' },
+            { zh: '让孩子自己挑选外部提示工具，替代父母的嘴。', en: 'Replaces parental nagging with a self-chosen environmental cue.' }
+          ],
+          anchor: {
+            zh: '拿一张便利贴让孩子自己画 3 个睡前/放学必做小图标，贴在门口或书桌角，大人改为“指一下便签”而不是开口唠叨。',
+            en: 'Let your child draw 3 checklist icons on a sticky note by the desk. Swap verbal nagging for a quiet tap on the note.'
+          },
+          cue: {
+            zh: '微习惯提示：想催之前先等 10 分钟，把“提醒”换成“好奇提问”：“你打算几点启动？”',
+            en: 'Micro-habit cue: Swap “Go do it” for a curious planning question: “What time do you plan to kick it off?”'
+          }
+        },
+
+        // --- SELF-RESET ---
+        {
+          id: 's_pause90',
+          track: 'self',
+          title: { zh: '当场想说狠话的 90 秒暂停', en: '90-sec pause before snapping' },
+          framework: { zh: '接地重置（Grounding Reset）', en: 'Micro-Habit & Grounding Reset' },
+          sampleRaw: {
+            zh: '我忍无可忍了！我现在就想把所有难听的话全吼出来！',
+            en: 'I’m done holding back—I just want to explode right now!'
+          },
+          alert: {
+            zh: '情绪飙升时肾上腺素的生理浪潮大约会持续 60–90 秒；此刻脱口而出的狠话，往往要花几天甚至更久来修补。暂停不是认输，是保护自己不后悔。',
+            en: 'The physiological surge of anger peaks and begins to recede within roughly 60–90 seconds. Pausing isn’t weakness—it protects your future self from cleanup.'
+          },
+          tags: { zh: ['情绪劫持', '冲动反击风险'], en: ['Amygdala spike', 'Regret risk'] },
+          rewrites: [
+            {
+              zh: '（对对方说）我现在情绪上头了，怕说出来的话伤人。我需要去阳台/洗手间缓 5 分钟，待会回来好好聊。',
+              en: '(To them) I’m feeling overwhelmed and don’t want to say something hurtful. I’m taking 5 minutes to cool off, and I’ll come back to talk.'
+            },
+            {
+              zh: '（心里对自己说）这一秒很烫，但我不需要立刻回应。先慢吐一口气，等这波浪头过去。',
+              en: '(To myself) This moment feels hot, and I don’t have to answer right this second. Let me exhale slowly and ride out this wave.'
+            },
+            {
+              zh: '（回归后说）谢谢你等我缓过来。刚才我很激动是因为我在乎这件事，现在我们可以心平气和地往下说了。',
+              en: '(When back) Thanks for giving me a moment. I got intense because I care about this—now I’m steady enough to continue.'
+            }
+          ],
+          notes: [
+            { zh: '明确说出“会回来”，避免对方误以为你在冷战逃避。', en: 'Promising to return separates a healthy timeout from stonewalling.' },
+            { zh: '把“我”和“这波情绪”拉开一点距离，冲动立刻减弱。', en: 'Creates a tiny gap between you and the adrenaline surge.' },
+            { zh: '回来时先感谢对方的空间，迅速重建善意。', en: 'Opens the restart with appreciation instead of lingering tension.' }
+          ],
+          anchor: {
+            zh: '点击右侧计时器，做 90 秒 4-6 呼吸；或者用凉水冲一下手腕内侧，快速激活副交感神经帮心跳回落。',
+            en: 'Start the 90-second 4-6 breathing timer, or splash cool water on your inner wrists to help your heart rate settle.'
+          },
+          cue: {
+            zh: '微习惯提示：感觉到下巴咬紧、胸口发热时，立刻闭嘴吞咽一次口水——这是你的身体红灯。',
+            en: 'Micro-habit cue: Tight jaw or warm chest = physical yellow light. Close your lips and swallow once before replying.'
+          }
+        },
+        {
+          id: 's_selfblame',
+          track: 'self',
+          title: { zh: '自责 / 内耗', en: 'Self-blame & rumination' },
+          framework: { zh: '自我关怀与接地重置（Grounding Reset）', en: 'Self-Compassion & Grounding Reset' },
+          sampleRaw: {
+            zh: '我怎么这么没用！刚才又发火了，我真是个失败的伴侣/父母！',
+            en: 'I’m such a failure—I lost my temper again! I’m terrible at this!'
+          },
+          alert: {
+            zh: '反复攻击自己并不能让你变得更温和，反而会抽干耐心能量，让人更容易在下一件小事上再次崩溃。',
+            en: 'Beating yourself up drains the exact patience you need for tomorrow—shame loops actually make the next blow-up more likely.'
+          },
+          tags: { zh: ['自我贴标签', '羞愧循环'], en: ['Global self-label', 'Shame loop'] },
+          rewrites: [
+            {
+              zh: '我刚才确实处理得不好，但这说明我当时太累、超负荷了，不代表我整个人很失败。',
+              en: 'I didn’t handle that moment well, and it means I was running on empty—not that I’m a failing person.'
+            },
+            {
+              zh: '现在脑子里在回放刚才的失误，先停一停。我已经在事后反思并愿意修复，这本身就是负责任的表现。',
+              en: 'My mind is replaying the mistake on a loop. The fact that I care enough to pause and repair already shows I’m showing up.'
+            },
+            {
+              zh: '如果最好的朋友跟我遇到一模一样的事，我会怎么安慰他？好，现在我也把这句善意说给自己听。',
+              en: 'If a close friend made this exact slip-up, what would I tell them? Let me offer that same steady kindness to myself right now.'
+            }
+          ],
+          notes: [
+            { zh: '把“具体行为失误”和“整个人格失败”切开。', en: 'Separates a rough moment from your core worth.' },
+            { zh: '给大脑的“反刍播放键”按暂停，把目光拉回当下可以做的修复。', en: 'Interrupts the replay loop by anchoring in repair action.' },
+            { zh: '借用“朋友视角”，瞬间绕过严苛的内在批判者。', en: 'The friend-perspective bypasses harsh inner criticism.' }
+          ],
+          anchor: {
+            zh: '把手掌轻放在胸口或大腿上，做 3 次长呼气；在纸上写下“1 件今天已经做得还不错的小事”打破全盘否定。',
+            en: 'Rest one hand warmly on your chest, take 3 slow exhales, and write down one small thing you handled well today.'
+          },
+          cue: {
+            zh: '微习惯提示：用“我正在练习”替代“我总是做不好”。',
+            en: 'Micro-habit cue: Swap “I always mess this up” for “I’m still practicing this skill.”'
+          }
+        },
+        {
+          id: 's_boundary',
+          track: 'self',
+          title: { zh: '被伴侣或同事评价刺痛时的界限', en: 'Setting boundaries when stung' },
+          framework: { zh: '非暴力沟通与界限（NVC & Boundaries）', en: 'NVC & Calm Boundaries' },
+          sampleRaw: {
+            zh: '你凭什么这么说我！你才是最自私的那个！',
+            en: 'Who are you to judge me?! You’re the selfish one here!'
+          },
+          alert: {
+            zh: '被刺痛时立刻反咬回去，会瞬间升级成互揭伤疤的战争，真正的界限反而没立住。有力的界限不需要提高音量，也不需要攻击对方。',
+            en: 'Attacking back when stung starts a mud-slinging match and blurs your boundary. Firm boundaries work best when they are calm, brief, and non-defensive.'
+          },
+          tags: { zh: ['反击防御', '界限模糊'], en: ['Counter-attack', 'Lost boundary'] },
+          rewrites: [
+            {
+              zh: '刚刚那个评价让我听起来有点不舒服。如果你对具体哪件事有建议，可以直接告诉我，但我不想接受人身贴标签。',
+              en: 'That comment didn’t land well for me. I’m open to feedback on the specific situation, though I’m not okay with personal labels.'
+            },
+            {
+              zh: '谢谢你的视角，我需要一点时间消化。目前来说，我还是会按我觉得合适的方式推进。',
+              en: 'I hear your perspective, and I’ll take a bit to sit with it. For now, I’m going to move forward the way that fits best.'
+            },
+            {
+              zh: '我想我们都很希望把事情做好。我们可以只讨论“方案怎么改”，不评价彼此的动机吗？',
+              en: 'I think we both want this to go well. Could we stick to adjusting the plan rather than judging each other’s intentions?'
+            }
+          ],
+          notes: [
+            { zh: '清晰区分“欢迎对事提建议”与“不接受对人贴标签”。', en: 'Welcomes specific feedback while politely refusing character labels.' },
+            { zh: '短促礼貌的“感谢视角 + 暂不解释”，能避免陷入无休止自证。', en: 'Short acknowledgment prevents exhausting over-explaining.' },
+            { zh: '平稳地把对话拽回到“可协作的事项”上。', en: 'Steers the exchange back to workable facts.' }
+          ],
+          anchor: {
+            zh: '听到刺耳的话先别急着辩解，心里默念“这不是关于我是谁，只是他此刻的表达”；留出 2 秒沉默，让对方自己听见刚刚那句话。',
+            en: 'Hold 2 quiet seconds before responding and remind yourself: “This is their snapshot, not my identity.” Calm silence often resets the room.'
+          },
+          cue: {
+            zh: '微习惯提示：立界限记住“不辩解、不反击、只说明我可以接受什么”。',
+            en: 'Micro-habit cue: Boundaries = no over-explaining, no counter-attacking—just stating what works for you.'
+          }
+        }
+      ];
+
+      // Keyword / pattern analyzer for raw blunt sentences
+      const TRIGGER_PATTERNS = [
+        {
+          id: 'always',
+          regex: /(每次|总是|永远|从来不|从不|老是|整天|次次|always|never|every single time|constantly)/i,
+          label: { zh: '全称概括（每次/总是/从不）', en: 'Overgeneralization (always/never)' },
+          hint: {
+            zh: '“每次/永远”会把对方过去所有的努力一笔勾销，对方第一反应一定是找反例反驳你，而不是解决当下的问题。',
+            en: 'Words like “always” or “never” erase past effort, prompting the other person to debate exceptions instead of hearing your need.'
+          }
+        },
+        {
+          id: 'label',
+          regex: /(自私|懒|拖拉|没用|不可理喻|有病|废物|小气|幼稚|不长记性|selfish|lazy|useless|pathetic|immature|irresponsible|crazy)/i,
+          label: { zh: '人身贴标签', en: 'Character labeling' },
+          hint: {
+            zh: '直接给对方性格下判词（而不是描述具体行为），会触发强烈的羞愧与防御反击。',
+            en: 'Labeling someone’s character rather than one specific action triggers shame and immediate pushback.'
+          }
+        },
+        {
+          id: 'rhetorical',
+          regex: /(说了多少遍|怎么这么|到底想|凭什么|难道|有没有想过|你敢|how many times|why can't you|who are you to|do you ever)/i,
+          label: { zh: '反问指责', en: 'Rhetorical accusation' },
+          hint: {
+            zh: '带刺的反问不是在寻找答案，而是在表达审判，容易让对话瞬间变成吵架或沉默对抗。',
+            en: 'Rhetorical questions feel like courtroom cross-examination rather than genuine curiosity, shutting down dialogue.'
+          }
+        },
+        {
+          id: 'command',
+          regex: /(闭嘴|滚|别闹了|必须|立刻|马上|再这样就|别想|shut up|stop it|right now|or else|grounded|have to)/i,
+          label: { zh: '命令 / 威胁式压制', en: 'Command or threat' },
+          hint: {
+            zh: '居高临下的命令或威胁会激发叛逆和权力拉锯，让人只想赢过你，而不是合作。',
+            en: 'Commands and threats spark power struggles—focus shifts from cooperation to resisting control.'
+          }
+        },
+        {
+          id: 'dismiss',
+          regex: /(随你便|算了|懒得理你|行行行|都是我的错|whatever|forget it|fine then|don't care)/i,
+          label: { zh: '情感抽离 / 假妥协', en: 'Dismissive / sarcastic shutoff' },
+          hint: {
+            zh: '“随你便/行吧”表面结束了争论，实际上把怨气闷在了水下，容易变成冷战和积怨。',
+            en: 'Shutting down with “whatever” or “fine” pushes tension underground, fueling silent resentment later.'
+          }
+        },
+        {
+          id: 'compare',
+          regex: /(别人家|你看人家|人家都|compare|other kids|everyone else)/i,
+          label: { zh: '横向比较刺痛', en: 'Shaming comparison' },
+          hint: {
+            zh: '拿“别人家”做标尺，传递的是“你现在不够好”的否定信号，往往只会打击信心或激起怨恨。',
+            en: 'Comparisons send a “you’re not enough” message, eroding confidence and breeding resentment.'
+          }
+        }
+      ];
+
+      // Auto-suggest track/scenario when typing a custom blunt sentence
+      const SCENARIO_KEYWORDS = [
+        { id: 'k_homework', regex: /(作业|写字|学习|复习|背书|拖拉|慢吞吞|homework|study|math|focus|drag your feet)/i },
+        { id: 'k_screen', regex: /(手机|平板|电脑|游戏|电视|动画片|刷视频|ipad|screen|video|game|phone|tablet)/i },
+        { id: 'k_backtalk', regex: /(顶嘴|发脾气|摔东西|哭闹|吼|脾气|attitude|backtalk|yell|scream|meltdown)/i },
+        { id: 'k_fail', regex: /(考|分数|名次|输|比赛|不及格|失利|grade|exam|test|lost|failed|score)/i },
+        { id: 'k_autonomy', regex: /(自觉|监工|操心|催|nag|responsible|remind|chore chart)/i },
+        { id: 'p_money', regex: /(钱|花钱|买|预算|计划|浪费|账单|开销|money|budget|spend|expensive|cost|plan)/i },
+        { id: 'p_chores', regex: /(家务|碗|厨房|打扫|垃圾|累死|带娃|搭把手|dish|sink|chore|clean|laundry|help out|lift a finger)/i },
+        { id: 'p_coldwar', regex: /(冷战|不理|沉默|不说话|沟通|silent|ignoring|cold war|stonewall|quiet)/i },
+        { id: 'p_interrupt', regex: /(打断|闭嘴|辩解|听我说|抢话|interrupt|excuse|listen to me|cut me off)/i },
+        { id: 'p_repair', regex: /(对不起|道歉|都是我的错|行了行了|别闹|吵架|my fault|sorry|argument|fight)/i },
+        { id: 's_selfblame', regex: /(没用|失败|后悔|自责|内耗|蠢|糟糕|failure|terrible|hate myself|stupid|guilty)/i },
+        { id: 's_boundary', regex: /(凭什么|评价|指手画脚|边界|自私|judge|boundary|criticism|rude|colleague|coworker)/i },
+        { id: 's_pause90', regex: /(忍无可忍|爆炸|发火|狠话|疯了|气死|explode|snap|losing it|furious|mad)/i }
+      ];
+
+      // --- State ---
+      const STORAGE_KEY_FAVS = 'speakwell_favs_v1';
+      const STORAGE_KEY_THEME = 'speakwell_theme_v1';
+      const STORAGE_KEY_LANG = 'speakwell_lang_v1';
+
+      const state = {
+        lang: loadStorage(STORAGE_KEY_LANG, 'zh'),
+        theme: loadStorage(STORAGE_KEY_THEME, 'light'),
+        mode: 'rewriter',
+        track: 'partner',
+        scenarioId: 'p_coldwar',
+        customRaw: '',
+        useCustom: false,
+        favs: loadStorage(STORAGE_KEY_FAVS, []),
+        timerRunning: false,
+        timerRemaining: 90,
+        timerInterval: null
+      };
+
+      function loadStorage(key, fallback) {
+        try {
+          const val = localStorage.getItem(key);
+          if (!val) return fallback;
+          return (key === STORAGE_KEY_FAVS) ? JSON.parse(val) : val;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function saveStorage(key, val) {
+        try {
+          localStorage.setItem(key, typeof val === 'string' ? val : JSON.stringify(val));
+        } catch (e) {
+          // Ignore storage errors in private/restricted sandboxes
+        }
+      }
+
+      // Ensure theme & lang attributes
+      function applyTheme() {
+        document.documentElement.setAttribute('data-theme', state.theme);
+        const moon = document.getElementById('icon-moon');
+        const sun = document.getElementById('icon-sun');
+        if (state.theme === 'dark') {
+          moon.style.display = 'none';
+          sun.style.display = 'block';
+        } else {
+          moon.style.display = 'block';
+          sun.style.display = 'none';
+        }
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(el._timer);
+        el._timer = setTimeout(() => el.classList.remove('show'), 2200);
+      }
+
+      function copyText(text, btnEl) {
+        const done = () => {
+          showToast(UI_TEXT[state.lang].toastCopied);
+          if (btnEl) {
+            const origHTML = btnEl.innerHTML;
+            btnEl.classList.add('copied');
+            const labelSpan = btnEl.querySelector('span');
+            if (labelSpan) labelSpan.textContent = UI_TEXT[state.lang].copied;
+            setTimeout(() => {
+              btnEl.classList.remove('copied');
+              btnEl.innerHTML = origHTML;
+            }, 1500);
+          }
+        };
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+        } else {
+          fallbackCopy(text, done);
+        }
+      }
+
+      function fallbackCopy(text, cb) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+        } catch (e) {}
+        document.body.removeChild(ta);
+        if (cb) cb();
+      }
+
+      function getCurrentScenario() {
+        return SCENARIOS.find(s => s.id === state.scenarioId) || SCENARIOS[0];
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // Analyze custom raw sentence
+      function analyzeRawSentence(raw) {
+        const lang = state.lang;
+        const matched = TRIGGER_PATTERNS.filter(p => p.regex.test(raw));
+        let scenario = getCurrentScenario();
+
+        // Try auto-matching a closer scenario
+        for (const item of SCENARIO_KEYWORDS) {
+          if (item.regex.test(raw)) {
+            const found = SCENARIOS.find(s => s.id === item.id);
+            if (found) {
+              scenario = found;
+              state.track = found.track;
+              state.scenarioId = found.id;
+              break;
+            }
+          }
+        }
+
+        const tags = matched.length > 0
+          ? matched.map(m => m.label[lang])
+          : scenario.tags[lang];
+
+        let alertBody = '';
+        if (matched.length > 0) {
+          alertBody = matched.map(m => m.hint[lang]).join(lang === 'zh' ? ' ' : ' ');
+        } else {
+          alertBody = lang === 'zh'
+            ? '在情绪紧绷时，直接说出心底这句话容易让对方先忙着自卫。' + scenario.alert.zh
+            : 'Saying this straight out while tense often triggers self-defense first. ' + scenario.alert.en;
+        }
+
+        // Dynamic light polish for the custom sentence feel while staying calm and grounded
+        const rewrites = scenario.rewrites.map(r => r[lang]);
+        const shortSnippet = raw.trim().replace(/[！!？?]+$/g, '').slice(0, lang === 'zh' ? 22 : 44);
+        if (raw.trim().length >= 3 && matched.length > 0) {
+          if (lang === 'zh') {
+            rewrites[0] = `刚才那一刻我其实挺着急的（差点脱口而出“${shortSnippet}”），真正让我难受的是我希望事情能被更稳妥地接住。${scenario.rewrites[0].zh}`;
+          } else {
+            rewrites[0] = `I felt really tense just now (and almost blurted out "${shortSnippet}"). Underneath, I just want this handled calmly together. ${scenario.rewrites[0].en}`;
+          }
+        }
+
+        return {
+          scenario,
+          alertBody,
+          tags,
+          rewrites,
+          isCustom: true
+        };
+      }
+
+      // Render static UI strings
+      function renderStaticText() {
+        const t = UI_TEXT[state.lang];
+        document.documentElement.lang = state.lang === 'zh' ? 'zh-CN' : 'en';
+        document.getElementById('ui-brand-title').textContent = t.brandTitle;
+        document.getElementById('ui-brand-sub').textContent = t.brandSub;
+        document.getElementById('ui-nav-fav-short').textContent = t.navFavShort;
+        document.getElementById('ui-lang-label').textContent = t.langLabel;
+        document.getElementById('ui-hero-h1').textContent = t.heroH1;
+        document.getElementById('ui-hero-p').textContent = t.heroP;
+        document.getElementById('ui-pack-cta').textContent = t.packCta;
+        document.getElementById('ui-tab-rewriter').textContent = t.tabRewriter;
+        document.getElementById('ui-tab-prompt').textContent = t.tabPrompt;
+        document.getElementById('ui-tab-pocket').textContent = t.tabPocket;
+        document.getElementById('ui-step1-label').textContent = t.step1Label;
+        document.getElementById('ui-step2-label').textContent = t.step2Label;
+        document.getElementById('raw-input').placeholder = t.rawPlaceholder;
+        document.getElementById('ui-clear-btn').textContent = t.clearBtn;
+        document.getElementById('ui-rewrite-btn').textContent = t.rewriteBtn;
+        document.getElementById('ui-alert-heading').textContent = t.alertHeading;
+        document.getElementById('ui-rewrites-heading').textContent = t.rewritesHeading;
+        document.getElementById('ui-anchor-heading').textContent = t.anchorHeading;
+        document.getElementById('ui-timer-start').textContent = state.timerRunning ? t.timerStop : t.timerStart;
+        if (!state.timerRunning && state.timerRemaining === 90) {
+          document.getElementById('timer-phase').textContent = t.timerPhaseIdle;
+          document.getElementById('timer-sub').textContent = t.timerSubIdle;
+        }
+        document.getElementById('ui-prompt-title').textContent = t.promptTitle;
+        document.getElementById('ui-prompt-desc').textContent = t.promptDesc;
+        document.getElementById('ui-p-rel-label').textContent = t.pRelLabel;
+        document.getElementById('ui-p-tone-label').textContent = t.pToneLabel;
+        document.getElementById('ui-p-fw-label').textContent = t.pFwLabel;
+        document.getElementById('ui-p-lang-label').textContent = t.pLangLabel;
+        document.getElementById('ui-p-sit-label').textContent = t.pSitLabel;
+        document.getElementById('p-situation').placeholder = t.pSitPlaceholder;
+        document.getElementById('ui-p-blunt-label').textContent = t.pBluntLabel;
+        document.getElementById('p-blunt').placeholder = t.pBluntPlaceholder;
+        document.getElementById('ui-p-ready-label').textContent = t.pReadyLabel;
+        document.getElementById('ui-copy-prompt-btn').textContent = t.copyPromptBtn;
+        document.getElementById('ui-pocket-heading').textContent = t.pocketHeading;
+        document.getElementById('ui-pocket-sub').textContent = t.pocketSub;
+        document.getElementById('ui-load-essentials').textContent = t.loadEssentials;
+        document.getElementById('ui-clear-favs').textContent = t.clearFavs;
+        document.getElementById('ui-print-btn').textContent = t.printBtn;
+        document.getElementById('ui-sheet-title').textContent = t.sheetTitle;
+        document.getElementById('ui-sheet-sub').textContent = t.sheetSub;
+        document.getElementById('ui-sheet-breath-reminder').textContent = t.sheetBreath;
+        document.getElementById('ui-sheet-disclaimer-short').textContent = t.sheetDisclaimerShort;
+        document.getElementById('ui-footer-disclaimer').textContent = t.footerDisclaimer;
+        document.getElementById('ui-footer-credits').textContent = t.footerCredits;
+        document.getElementById('ui-footer-privacy').textContent = t.footerPrivacy;
+        document.getElementById('ui-modal-badge').textContent = t.modalBadge;
+        document.getElementById('modal-pack-title').textContent = t.modalTitle;
+        document.getElementById('ui-modal-desc').textContent = t.modalDesc;
+        document.getElementById('ui-pm1-t').textContent = t.pm1t;
+        document.getElementById('ui-pm1-d').textContent = t.pm1d;
+        document.getElementById('ui-pm2-t').textContent = t.pm2t;
+        document.getElementById('ui-pm2-d').textContent = t.pm2d;
+        document.getElementById('ui-pm3-t').textContent = t.pm3t;
+        document.getElementById('ui-pm3-d').textContent = t.pm3d;
+        document.getElementById('ui-pm4-t').textContent = t.pm4t;
+        document.getElementById('ui-pm4-d').textContent = t.pm4d;
+        document.getElementById('ui-modal-print-free').textContent = t.modalPrintFree;
+        document.getElementById('ui-modal-ok').textContent = t.modalOk;
+
+        populatePromptSelects();
+      }
+
+      function populatePromptSelects() {
+        const lang = state.lang;
+        const relSel = document.getElementById('p-relationship');
+        const toneSel = document.getElementById('p-tone');
+        const fwSel = document.getElementById('p-framework');
+
+        const prevRel = relSel.value;
+        const prevTone = toneSel.value;
+        const prevFw = fwSel.value;
+
+        const rels = lang === 'zh'
+          ? [['partner', '伴侣 / 配偶'], ['child', '孩子（学龄/青春期）'], ['parent', '父母 / 长辈'], ['coworker', '同事 / 协作方'], ['self', '对自己（自我安抚）']]
+          : [['partner', 'Partner / Spouse'], ['child', 'Child / Teen'], ['parent', 'Parent / Family Member'], ['coworker', 'Colleague'], ['self', 'Myself (Self-talk)']];
+
+        const tones = lang === 'zh'
+          ? [['warm', '温和真诚、有连接感'], ['calm_firm', '平静坚定、立清边界'], ['short', '极简短句、适合现场秒读'], ['playful', '轻松一点、带点台阶']]
+          : [['warm', 'Warm, gentle & connected'], ['calm_firm', 'Calm, firm & boundaried'], ['short', 'Ultra-short (easy to say live)'], ['playful', 'Light & disarming']];
+
+        const fws = lang === 'zh'
+          ? [['nvc', '非暴力沟通（NVC 四步法）'], ['gentle', '温和开场与修复尝试'], ['connect', '先连接再引导（育儿）'], ['grounding', '接地重置与情绪边界']]
+          : [['nvc', 'Nonviolent Communication (NVC 4-step)'], ['gentle', 'Gentle Startup & Repair Attempts'], ['connect', 'Connect-then-Redirect Parenting'], ['grounding', 'Grounding Reset & Boundaries']];
+
+        relSel.innerHTML = rels.map(([v, l]) => `<option value="${v}">${l}</option>`).join('');
+        toneSel.innerHTML = tones.map(([v, l]) => `<option value="${v}">${l}</option>`).join('');
+        fwSel.innerHTML = fws.map(([v, l]) => `<option value="${v}">${l}</option>`).join('');
+
+        if (prevRel && relSel.querySelector(`option[value="${prevRel}"]`)) relSel.value = prevRel;
+        if (prevTone && toneSel.querySelector(`option[value="${prevTone}"]`)) toneSel.value = prevTone;
+        if (prevFw && fwSel.querySelector(`option[value="${prevFw}"]`)) fwSel.value = prevFw;
+      }
+
+      // Render Tracks
+      function renderTracks() {
+        const wrap = document.getElementById('track-tabs');
+        wrap.innerHTML = TRACKS.map(tr => `
+          <button type="button" class="track-btn ${state.track === tr.id ? 'active' : ''}" data-track="${tr.id}">
+            <span>${tr.icon}</span>
+            <span>${tr[state.lang]}</span>
+          </button>
+        `).join('');
+
+        wrap.querySelectorAll('.track-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const newTrack = btn.dataset.track;
+            if (newTrack === state.track) return;
+            state.track = newTrack;
+            const firstScenario = SCENARIOS.find(s => s.track === newTrack);
+            if (firstScenario) {
+              state.scenarioId = firstScenario.id;
+              state.useCustom = false;
+              state.customRaw = '';
+              document.getElementById('raw-input').value = '';
+              document.getElementById('btn-clear-input').style.display = 'none';
+            }
+            renderAllRewriter();
+          });
+        });
+      }
+
+      // Render Scenarios
+      function renderScenarios() {
+        const wrap = document.getElementById('scenario-grid');
+        const list = SCENARIOS.filter(s => s.track === state.track);
+        wrap.innerHTML = list.map(sc => `
+          <button type="button" class="scenario-chip ${state.scenarioId === sc.id ? 'active' : ''}" data-sc="${sc.id}">
+            ${escapeHtml(sc.title[state.lang])}
+          </button>
+        `).join('');
+
+        wrap.querySelectorAll('.scenario-chip').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.scenarioId = btn.dataset.sc;
+            state.useCustom = false;
+            renderScenarios();
+            renderExamples();
+            renderResults();
+          });
+        });
+      }
+
+      // Render Quick-fill Example Chips
+      function renderExamples() {
+        const wrap = document.getElementById('example-chips');
+        const t = UI_TEXT[state.lang];
+        const examples = state.lang === 'zh'
+          ? ['你每次都这么拖拉，说了多少遍了！', '我就从来不值得你主动搭把手吗！', '闭嘴先听我说完！']
+          : ['You always drag your feet!', 'You never help unless I nag!', 'Stop interrupting and listen!'];
+
+        wrap.innerHTML = `<span>${t.examplePrefix}</span>` + examples.map(ex =>
+          `<button type="button" class="mini-chip" data-ex="${escapeHtml(ex)}">${escapeHtml(ex)}</button>`
+        ).join('');
+
+        wrap.querySelectorAll('.mini-chip').forEach(chip => {
+          chip.addEventListener('click', () => {
+            const val = chip.dataset.ex;
+            document.getElementById('raw-input').value = val;
+            document.getElementById('btn-clear-input').style.display = 'inline-flex';
+            state.customRaw = val;
+            state.useCustom = true;
+            renderAllRewriter();
+          });
+        });
+      }
+
+      // Favorite helpers
+      function makeFavId(scenarioId, idx) {
+        return `${scenarioId}__${idx}`;
+      }
+
+      function isFavorited(favId) {
+        return state.favs.some(f => f.id === favId);
+      }
+
+      function toggleFavorite(item) {
+        const idx = state.favs.findIndex(f => f.id === item.id);
+        if (idx >= 0) {
+          state.favs.splice(idx, 1);
+          showToast(UI_TEXT[state.lang].toastFavDel);
+        } else {
+          state.favs.unshift(item);
+          showToast(UI_TEXT[state.lang].toastFavAdd);
+        }
+        saveStorage(STORAGE_KEY_FAVS, state.favs);
+        updateFavBadge();
+        renderResults();
+        renderPocketSheet();
+      }
+
+      function updateFavBadge() {
+        document.getElementById('fav-count-badge').textContent = String(state.favs.length);
+      }
+
+      // Render Results Area
+      function renderResults() {
+        const lang = state.lang;
+        const t = UI_TEXT[lang];
+
+        let data;
+        if (state.useCustom && state.customRaw.trim().length > 0) {
+          data = analyzeRawSentence(state.customRaw);
+          // Re-sync highlight pills in case keyword matched a new track/scenario
+          document.querySelectorAll('.track-btn').forEach(b => b.classList.toggle('active', b.dataset.track === state.track));
+          renderScenarios();
+        } else {
+          const sc = getCurrentScenario();
+          data = {
+            scenario: sc,
+            alertBody: sc.alert[lang],
+            tags: sc.tags[lang],
+            rewrites: sc.rewrites.map(r => r[lang]),
+            isCustom: false
+          };
+        }
+
+        const sc = data.scenario;
+        document.getElementById('result-framework').textContent = sc.framework[lang];
+        document.getElementById('result-source-tag').textContent = data.isCustom ? t.sourceCustom : t.sourceScenario;
+        document.getElementById('result-alert-body').textContent = data.alertBody;
+        document.getElementById('result-trigger-tags').innerHTML = data.tags
+          .map(tag => `<span class="trigger-tag">${escapeHtml(tag)}</span>`)
+          .join('');
+
+        const grid = document.getElementById('rewrite-grid');
+        grid.innerHTML = data.rewrites.map((text, idx) => {
+          const style = t.styleLabels[idx];
+          const favId = makeFavId(sc.id, idx);
+          const faved = isFavorited(favId);
+          return `
+            <div class="rewrite-card">
+              <div>
+                <div class="rewrite-badge">
+                  <span class="rewrite-step-num">${style.num}</span>
+                  <span>${escapeHtml(style.badge)}</span>
+                </div>
+                <p class="rewrite-text">“${escapeHtml(text)}”</p>
+                <p class="rewrite-note">${escapeHtml(sc.notes[idx][lang])}</p>
+              </div>
+              <div class="rewrite-actions">
+                <button type="button" class="copy-btn" data-copy-idx="${idx}">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  <span>${t.copy}</span>
+                </button>
+                <button type="button" class="fav-btn ${faved ? 'active' : ''}" data-fav-idx="${idx}" title="${faved ? t.favAdded : t.favAdd}" aria-label="${faved ? t.favAdded : t.favAdd}">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="${faved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('.copy-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.copyIdx);
+            copyText(data.rewrites[idx], btn);
+          });
+        });
+
+        grid.querySelectorAll('.fav-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.favIdx);
+            toggleFavorite({
+              id: makeFavId(sc.id, idx),
+              scenarioTitle: sc.title[lang],
+              styleBadge: t.styleLabels[idx].badge,
+              text: data.rewrites[idx],
+              framework: sc.framework[lang],
+              lang: lang
+            });
+          });
+        });
+
+        document.getElementById('result-anchor-text').textContent = sc.anchor[lang];
+        document.getElementById('result-anchor-cue').textContent = sc.cue[lang];
+      }
+
+      function renderAllRewriter() {
+        renderTracks();
+        renderScenarios();
+        renderExamples();
+        renderResults();
+      }
+
+      // --- 90-Second Breathing Reset Timer ---
+      function toggleTimer() {
+        const t = UI_TEXT[state.lang];
+        const ring = document.getElementById('breath-ring');
+        const phase = document.getElementById('timer-phase');
+        const sub = document.getElementById('timer-sub');
+        const btnLabel = document.getElementById('ui-timer-start');
+
+        if (state.timerRunning) {
+          clearInterval(state.timerInterval);
+          state.timerRunning = false;
+          ring.classList.remove('inhale', 'exhale');
+          btnLabel.textContent = t.timerStart;
+          return;
+        }
+
+        if (state.timerRemaining <= 0) state.timerRemaining = 90;
+        state.timerRunning = true;
+        btnLabel.textContent = t.timerStop;
+
+        const updatePhase = () => {
+          const elapsed = 90 - state.timerRemaining;
+          const cycle = elapsed % 10; // 4s inhale, 6s exhale
+          if (cycle < 4) {
+            ring.classList.add('inhale');
+            ring.classList.remove('exhale');
+            phase.textContent = t.timerInhale;
+          } else {
+            ring.classList.add('exhale');
+            ring.classList.remove('inhale');
+            phase.textContent = t.timerExhale;
+          }
+          ring.textContent = `${state.timerRemaining}s`;
+          sub.textContent = t.timerSubIdle;
+        };
+
+        updatePhase();
+        clearInterval(state.timerInterval);
+        state.timerInterval = setInterval(() => {
+          state.timerRemaining -= 1;
+          if (state.timerRemaining <= 0) {
+            clearInterval(state.timerInterval);
+            state.timerRunning = false;
+            state.timerRemaining = 0;
+            ring.textContent = '✓';
+            ring.classList.remove('inhale', 'exhale');
+            phase.textContent = t.timerDone;
+            btnLabel.textContent = t.timerStart;
+            return;
+          }
+          updatePhase();
+        }, 1000);
+      }
+
+      // --- AI Prompt Generator ---
+      function generatePromptText() {
+        const rel = document.getElementById('p-relationship');
+        const tone = document.getElementById('p-tone');
+        const fw = document.getElementById('p-framework');
+        const outLang = document.getElementById('p-lang').value;
+        const situation = document.getElementById('p-situation').value.trim();
+        const blunt = document.getElementById('p-blunt').value.trim();
+
+        const relText = rel.options[rel.selectedIndex]?.text || '';
+        const toneText = tone.options[tone.selectedIndex]?.text || '';
+        const fwText = fw.options[fw.selectedIndex]?.text || '';
+
+        const langInstruction = outLang === 'zh'
+          ? '请用自然、口语化的简体中文回复（不要翻译腔）。'
+          : outLang === 'en'
+            ? 'Please reply in natural, everyday conversational English.'
+            : 'Please provide each rewrite in both natural Chinese and natural English.';
+
+        const sitBlock = situation || (state.lang === 'zh' ? '（在此补充刚才发生的具体事实）' : '(Briefly describe what happened here)');
+        const bluntBlock = blunt || (state.lang === 'zh' ? '（未填写）' : '(None provided)');
+
+        const prompt = state.lang === 'zh'
+          ? `请你扮演一位温暖、克制、擅长实用沟通的对话教练。
+
+【沟通背景】
+- 关系对象：${relText}
+- 希望的语气：${toneText}
+- 参考框架：${fwText}
+- 刚才发生的事实：${sitBlock}
+- 我差点脱口而出的原话：${bluntBlock}
+
+【输出要求】
+1. 踩雷点分析（2句话以内）：为什么原话容易触发对方防御或冷战？
+2. 给出 3 句可直接开口说的低防御改写：
+   - 版本 A：温和直说（表达观察、感受与具体请求）
+   - 版本 B：简短降温 / 暂停版（适合现场 5 秒内救急）
+   - 版本 C：合作解决 / 邀约版（把彼此放回同一阵营）
+3. 附带 1 个“2 分钟行动锚点”（具体可做的呼吸/停顿或微习惯动作）。
+4. 语言要求：${langInstruction} 不说教，不引用书本大段原文。`
+          : `Act as a warm, grounded practical communication coach.
+
+[Context]
+- Relationship: ${relText}
+- Desired tone: ${toneText}
+- Framework: ${fwText}
+- What happened (facts): ${sitBlock}
+- What I wanted to blurt out: ${bluntBlock}
+
+[Output Format]
+1. Trigger check (max 2 sentences): Why might the blunt sentence spark defensiveness or withdrawal?
+2. Give 3 realistic, spoken-ready low-defense rewrites:
+   - Version A: Gentle & Direct (observation, feeling, clear ask)
+   - Version B: Short Reset / Pause (easy to say in 5 seconds)
+   - Version C: Collaborative Invite (puts us on the same team)
+3. Add 1 concrete 2-minute grounding/micro-habit cue.
+4. Language: ${langInstruction} Keep it non-preachy and 100% original.`;
+
+        document.getElementById('prompt-preview').textContent = prompt;
+      }
+
+      // --- Pocket Cheat Sheet ---
+      function renderPocketSheet() {
+        const container = document.getElementById('sheet-content');
+        const t = UI_TEXT[state.lang];
+        const dateEl = document.getElementById('sheet-date');
+        try {
+          dateEl.textContent = new Date().toLocaleDateString(state.lang === 'zh' ? 'zh-CN' : 'en-US', {
+            year: 'numeric', month: 'short', day: 'numeric'
+          });
+        } catch (e) {
+          dateEl.textContent = '';
+        }
+
+        if (state.favs.length === 0) {
+          container.innerHTML = `
+            <div class="empty-state">
+              <p>${escapeHtml(t.emptyFavs)}</p>
+              <button type="button" class="btn-primary" id="btn-empty-load">${escapeHtml(t.loadEssentials)}</button>
+            </div>
+          `;
+          const btn = document.getElementById('btn-empty-load');
+          if (btn) btn.addEventListener('click', loadEssentialFavorites);
+          return;
+        }
+
+        container.innerHTML = `<div class="sheet-list">` + state.favs.map(item => `
+          <div class="sheet-item">
+            <div class="sheet-item-head">
+              <span>${escapeHtml(item.scenarioTitle)} · ${escapeHtml(item.styleBadge)}</span>
+            </div>
+            <div class="sheet-item-quote">“${escapeHtml(item.text)}”</div>
+            <div class="sheet-item-foot">
+              <span>${escapeHtml(item.framework)}</span>
+              <button type="button" class="btn-ghost no-print" data-del-fav="${escapeHtml(item.id)}" style="padding:2px 6px; font-size:11px;">${t.remove}</button>
+            </div>
+          </div>
+        `).join('') + `</div>`;
+
+        container.querySelectorAll('[data-del-fav]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.delFav;
+            state.favs = state.favs.filter(f => f.id !== id);
+            saveStorage(STORAGE_KEY_FAVS, state.favs);
+            updateFavBadge();
+            renderPocketSheet();
+            renderResults();
+            showToast(t.toastFavDel);
+          });
+        });
+      }
+
+      function loadEssentialFavorites() {
+        const lang = state.lang;
+        const t = UI_TEXT[lang];
+        const picks = [
+          ['p_coldwar', 0],
+          ['p_chores', 1],
+          ['p_repair', 0],
+          ['k_homework', 0],
+          ['k_backtalk', 0],
+          ['s_pause90', 0]
+        ];
+        state.favs = picks.map(([scId, idx]) => {
+          const sc = SCENARIOS.find(s => s.id === scId);
+          return {
+            id: makeFavId(scId, idx),
+            scenarioTitle: sc.title[lang],
+            styleBadge: t.styleLabels[idx].badge,
+            text: sc.rewrites[idx][lang],
+            framework: sc.framework[lang],
+            lang
+          };
+        });
+        saveStorage(STORAGE_KEY_FAVS, state.favs);
+        updateFavBadge();
+        renderPocketSheet();
+        renderResults();
+        showToast(t.toastLoaded);
+      }
+
+      // --- Mode Switcher ---
+      function switchMode(mode) {
+        state.mode = mode;
+        document.querySelectorAll('.mode-tab').forEach(tab => {
+          const active = tab.dataset.mode === mode;
+          tab.classList.toggle('active', active);
+          tab.setAttribute('aria-selected', String(active));
+        });
+        document.querySelectorAll('.mode-panel').forEach(panel => {
+          panel.classList.toggle('active', panel.id === `panel-${mode}`);
+        });
+        if (mode === 'pocket') renderPocketSheet();
+        if (mode === 'prompt') generatePromptText();
+      }
+
+      // --- Event Bindings ---
+      document.querySelectorAll('.mode-tab').forEach(tab => {
+        tab.addEventListener('click', () => switchMode(tab.dataset.mode));
+      });
+
+      document.getElementById('btn-jump-pocket').addEventListener('click', () => switchMode('pocket'));
+
+      document.getElementById('btn-lang-toggle').addEventListener('click', () => {
+        state.lang = state.lang === 'zh' ? 'en' : 'zh';
+        saveStorage(STORAGE_KEY_LANG, state.lang);
+        renderStaticText();
+        renderAllRewriter();
+        generatePromptText();
+        renderPocketSheet();
+      });
+
+      document.getElementById('btn-theme-toggle').addEventListener('click', () => {
+        state.theme = state.theme === 'light' ? 'dark' : 'light';
+        saveStorage(STORAGE_KEY_THEME, state.theme);
+        applyTheme();
+      });
+
+      const rawInput = document.getElementById('raw-input');
+      const clearBtn = document.getElementById('btn-clear-input');
+      rawInput.addEventListener('input', () => {
+        clearBtn.style.display = rawInput.value.trim().length > 0 ? 'inline-flex' : 'none';
+      });
+
+      clearBtn.addEventListener('click', () => {
+        rawInput.value = '';
+        state.customRaw = '';
+        state.useCustom = false;
+        clearBtn.style.display = 'none';
+        renderResults();
+      });
+
+      document.getElementById('btn-rewrite').addEventListener('click', () => {
+        const val = rawInput.value.trim();
+        if (!val) {
+          state.useCustom = false;
+          renderResults();
+          rawInput.focus();
+          return;
+        }
+        state.customRaw = val;
+        state.useCustom = true;
+        renderResults();
+        document.getElementById('results-area').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+
+      rawInput.addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
+          document.getElementById('btn-rewrite').click();
+        }
+      });
+
+      document.getElementById('btn-timer-toggle').addEventListener('click', toggleTimer);
+
+      ['p-relationship', 'p-tone', 'p-framework', 'p-lang', 'p-situation', 'p-blunt'].forEach(id => {
+        document.getElementById(id).addEventListener('input', generatePromptText);
+        document.getElementById(id).addEventListener('change', generatePromptText);
+      });
+
+      document.getElementById('btn-copy-prompt').addEventListener('click', function () {
+        copyText(document.getElementById('prompt-preview').textContent, this);
+      });
+
+      document.getElementById('btn-load-essentials').addEventListener('click', loadEssentialFavorites);
+      document.getElementById('btn-clear-favs').addEventListener('click', () => {
+        state.favs = [];
+        saveStorage(STORAGE_KEY_FAVS, state.favs);
+        updateFavBadge();
+        renderPocketSheet();
+        renderResults();
+        showToast(UI_TEXT[state.lang].toastCleared);
+      });
+
+      document.getElementById('btn-print-sheet').addEventListener('click', () => {
+        if (state.favs.length === 0) loadEssentialFavorites();
+        window.print();
+      });
+
+      // Modal controls
+      const packModal = document.getElementById('pack-modal');
+      const openModal = () => packModal.classList.add('open');
+      const closeModal = () => packModal.classList.remove('open');
+
+      document.getElementById('btn-open-pack-modal').addEventListener('click', openModal);
+      document.getElementById('btn-close-modal').addEventListener('click', closeModal);
+      document.getElementById('btn-modal-close-ok').addEventListener('click', closeModal);
+      document.getElementById('btn-modal-print-now').addEventListener('click', () => {
+        closeModal();
+        switchMode('pocket');
+        if (state.favs.length === 0) loadEssentialFavorites();
+      });
+      packModal.addEventListener('click', (e) => {
+        if (e.target === packModal) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && packModal.classList.contains('open')) closeModal();
+      });
+
+      // --- Init ---
+      applyTheme();
+      renderStaticText();
+      updateFavBadge();
+      renderAllRewriter();
+      generatePromptText();
+      renderPocketSheet();
+    })();
+  </script>
+</body>
+</html>
