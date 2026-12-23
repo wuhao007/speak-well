@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://wuhao007.github.io/speak-well/sitemap.xml
