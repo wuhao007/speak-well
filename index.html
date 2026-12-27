@@ -1070,6 +1070,84 @@
       margin-bottom: 14px;
     }
 
+    /* Tasteful Printable Card Pack Conversion Block */
+    .pack-section {
+      margin-top: 26px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 22px 24px;
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 20px;
+      align-items: center;
+    }
+    .pack-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .pack-section h2 {
+      font-size: 19px;
+      font-weight: 750;
+      line-height: 1.3;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+    .pack-section p {
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+    .pack-compare {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      font-size: 12.5px;
+      color: var(--ink);
+    }
+    .pack-compare span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .pack-cta-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      text-align: center;
+    }
+    .pack-price {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+    .pack-price-note {
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      margin: 4px 0 12px;
+    }
+    @media (max-width: 720px) {
+      .pack-section {
+        grid-template-columns: 1fr;
+        padding: 18px;
+      }
+    }
+    @media print {
+      .pack-section { display: none !important; }
+    }
+
     /* Footer */
     .app-footer {
       border-top: 1px solid var(--border);
@@ -1546,6 +1624,7 @@
         <div>
           <strong style="font-size:15px;" id="ui-pocket-heading">A4 / Letter 一页纸急救速查卡</strong>
           <div style="font-size:12.5px; color:var(--ink-secondary);" id="ui-pocket-sub">可打印贴在书桌、冰箱或存进手机相册，紧张时直接照着读。</div>
+          <a href="#printable-pack" style="font-size:12px; font-weight:600; color:var(--accent); text-decoration:underline; text-underline-offset:2px; display:inline-block; margin-top:3px;" id="ui-pocket-upgrade-link">需要完整 10 页卡片包 + 冰箱海报？查看双语 PDF 套装 →</a>
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:8px;">
           <button class="btn-secondary" id="btn-load-essentials" type="button">
@@ -1580,6 +1659,28 @@
           <span id="ui-sheet-breath-reminder">身体重置锚点：停顿 3 秒 → 双肩下沉 → 吸 4 秒、呼 6 秒 × 3 轮。</span>
           <span id="ui-sheet-disclaimer-short">日常沟通练习参考，非专业心理咨询。</span>
         </div>
+      </div>
+    </section>
+  <!-- Subtle Printable Card Pack Conversion Section -->
+    <section id="printable-pack" class="pack-section no-print" aria-labelledby="ui-pack-sec-title">
+      <div>
+        <span class="pack-eyebrow" id="ui-pack-sec-eyebrow">完整双语 PDF · 一次性买断</span>
+        <h2 id="ui-pack-sec-title">完整双语可打印急救卡 PDF 套装</h2>
+        <p id="ui-pack-sec-desc">单页网页速查卡永久免费。如果你希望把整套话术放进钱包、贴上冰箱，或留一份给伴侣一起用，完整 PDF 套装整理好了 10 页打印级排版（US Letter &amp; A4 通用）。</p>
+        <div class="pack-compare">
+          <span id="ui-pack-inc-1">✓ 20 张可裁剪双语急救卡</span>
+          <span id="ui-pack-inc-2">✓ 3 秒速查索引表</span>
+          <span id="ui-pack-inc-3">✓ 个人触发与修复练习单</span>
+          <span id="ui-pack-inc-4">✓ 冰箱贴 / 书桌 1 页暂停海报</span>
+        </div>
+      </div>
+      <div class="pack-cta-box">
+        <div class="pack-price">$12</div>
+        <div class="pack-price-note" id="ui-pack-price-note">中文 / EN 双语 · 10 页高分辨率 PDF</div>
+        <button class="btn-primary" id="btn-pack-cta-main" type="button" style="width:100%;">
+          <span id="ui-pack-btn-main">查看套装预览 / 获取</span>
+        </button>
+        <div style="font-size:11px; color:var(--ink-tertiary); margin-top:8px;" id="ui-pack-free-note">免费版网页工具持续开放</div>
       </div>
     </section>
   </main>
@@ -1649,6 +1750,10 @@
     (function () {
       'use strict';
 
+      // Configurable checkout URL: paste your live Gumroad or Lemon Squeezy link here.
+      // When empty, buttons gracefully open the built-in preview modal (no 404 or fake checkout).
+      const PACK_CHECKOUT_URL = "";
+
       // --- Original Content Database (100% original wording, referencing only public frameworks by name) ---
       const UI_TEXT = {
         zh: {
@@ -1703,6 +1808,17 @@
           copyPromptBtn: '复制完整指令',
           pocketHeading: 'A4 / Letter 一页纸急救速查卡',
           pocketSub: '可打印贴在书桌、冰箱或存进手机相册，紧张时直接照着读。',
+          packSecEyebrow: '完整双语 PDF · 一次性买断',
+          packSecTitle: '完整双语可打印急救卡 PDF 套装',
+          packSecDesc: '单页网页速查卡永久免费。如果你希望把整套话术放进钱包、贴上冰箱，或留一份给伴侣一起用，完整 PDF 套装整理好了 10 页打印级排版（US Letter & A4 通用）。',
+          packInc1: '✓ 20 张可裁剪双语急救卡',
+          packInc2: '✓ 3 秒速查索引表',
+          packInc3: '✓ 个人触发与修复练习单',
+          packInc4: '✓ 冰箱贴 / 书桌 1 页暂停海报',
+          packPriceNote: '中文 / EN 双语 · 10 页高分辨率 PDF',
+          packBtnMain: '查看套装预览 / 获取',
+          packFreeNote: '免费版网页工具持续开放',
+          pocketUpgradeLink: '需要完整 10 页卡片包 + 冰箱海报？查看双语 PDF 套装 →',
           loadEssentials: '填入精选 6 句',
           clearFavs: '清空收藏',
           printBtn: '打印 / 存为 PDF',
@@ -1789,6 +1905,17 @@
           copyPromptBtn: 'Copy Full Prompt',
           pocketHeading: 'A4 / Letter 1-Page Emergency Cheat Sheet',
           pocketSub: 'Print for your fridge or desk, or save as PDF for quick glances when emotions spike.',
+          packSecEyebrow: 'Full Bilingual PDF · One-Time Purchase',
+          packSecTitle: 'Full Printable Card Pack (CN / EN PDF)',
+          packSecDesc: 'The web app and single-page cheat sheet stay free forever. Want pocket cut-out cards, a fridge poster, and a reflection worksheet ready to print for home? The full pack bundles 10 clean pages (US Letter & A4 friendly).',
+          packInc1: '✓ 20 Cut-out bilingual script cards',
+          packInc2: '✓ 3-second quick lookup index',
+          packInc3: '✓ Fill-in trigger & repair worksheet',
+          packInc4: '✓ 1-page fridge / desk pause poster',
+          packPriceNote: 'Bilingual CN / EN · 10-page print-ready PDF',
+          packBtnMain: 'Preview Pack / Get PDF',
+          packFreeNote: 'Core web tool stays free forever',
+          pocketUpgradeLink: 'Want the full 10-page deck + fridge poster? View bilingual PDF pack →',
           loadEssentials: 'Load 6 Essentials',
           clearFavs: 'Clear All',
           printBtn: 'Print / Save PDF',
@@ -2661,6 +2788,17 @@
         document.getElementById('ui-copy-prompt-btn').textContent = t.copyPromptBtn;
         document.getElementById('ui-pocket-heading').textContent = t.pocketHeading;
         document.getElementById('ui-pocket-sub').textContent = t.pocketSub;
+        document.getElementById('ui-pack-sec-eyebrow').textContent = t.packSecEyebrow;
+        document.getElementById('ui-pack-sec-title').textContent = t.packSecTitle;
+        document.getElementById('ui-pack-sec-desc').textContent = t.packSecDesc;
+        document.getElementById('ui-pack-inc-1').textContent = t.packInc1;
+        document.getElementById('ui-pack-inc-2').textContent = t.packInc2;
+        document.getElementById('ui-pack-inc-3').textContent = t.packInc3;
+        document.getElementById('ui-pack-inc-4').textContent = t.packInc4;
+        document.getElementById('ui-pack-price-note').textContent = t.packPriceNote;
+        document.getElementById('ui-pack-btn-main').textContent = t.packBtnMain;
+        document.getElementById('ui-pack-free-note').textContent = t.packFreeNote;
+        document.getElementById('ui-pocket-upgrade-link').textContent = t.pocketUpgradeLink;
         document.getElementById('ui-load-essentials').textContent = t.loadEssentials;
         document.getElementById('ui-clear-favs').textContent = t.clearFavs;
         document.getElementById('ui-print-btn').textContent = t.printBtn;
@@ -3245,7 +3383,15 @@
       const openModal = () => packModal.classList.add('open');
       const closeModal = () => packModal.classList.remove('open');
 
-      document.getElementById('btn-open-pack-modal').addEventListener('click', openModal);
+      function handlePackAction() {
+        if (PACK_CHECKOUT_URL && PACK_CHECKOUT_URL.trim().startsWith('https://')) {
+          window.open(PACK_CHECKOUT_URL.trim(), '_blank', 'noopener,noreferrer');
+        } else {
+          openModal();
+        }
+      }
+      document.getElementById('btn-open-pack-modal').addEventListener('click', handlePackAction);
+      document.getElementById('btn-pack-cta-main').addEventListener('click', handlePackAction);
       document.getElementById('btn-close-modal').addEventListener('click', closeModal);
       document.getElementById('btn-modal-close-ok').addEventListener('click', closeModal);
       document.getElementById('btn-modal-print-now').addEventListener('click', () => {
